@@ -30,9 +30,19 @@
   </div></nav>
   <main class="container">
     <section class="welcome"><div><span class="eyebrow">به فروشگاه ما خوش آمدید</span><h1>زند دیجیتال</h1><p>انتخاب هوشمندانه برای دنیای موبایل، تکنولوژی و بازی</p></div><div class="welcome-chip">ZAND<span>_</span>DIGITAL</div></section>
-    <section class="feature-grid">
-      <a class="feature ps-feature" href="https://zanddigital.github.io/" target="_blank" rel="noopener noreferrer"><div class="feature-copy"><span class="feature-kicker">PLAYSTATION 4</span><h2>هاست اختصاصی<br>کپی‌خور پلی‌استیشن ۴</h2><p>ورود به بخش هاست و ابزارهای کنسول</p><span class="feature-cta">ورود به هاست <b>←</b></span></div><div class="ps-art" aria-hidden="true"><div class="console">PS4</div><div class="controller">✣</div></div></a>
-      <a class="feature games-feature" href="#game-library"><div class="feature-copy"><span class="feature-kicker">GAME LIBRARY</span><h2>لیست بازی‌های<br>کنسول و کامپیوتر</h2><p>دنیای بازی‌ها را بر اساس پلتفرم پیدا کن</p><span class="feature-cta">مشاهده آرشیو بازی‌ها <b>←</b></span></div><div class="game-art" aria-hidden="true"><div class="game-disc">GAME<br>ZONE</div><div class="pixel">✦</div></div></a>
+    <section class="feature-grid" aria-label="ویترین تبلیغاتی فروشگاه">
+      <a class="feature ps-feature feature-carousel" data-feature-carousel href="https://zanddigital.github.io/" target="_blank" rel="noopener noreferrer" aria-label="هاست اختصاصی فروشگاه، فروش انواع کنسول و جدیدترین دسته پلی استیشن ۵">
+        <span class="feature-slide is-active"><img src="carousel-assets/host-ps4.webp" alt="" fetchpriority="high"></span>
+        <span class="feature-slide"><img src="carousel-assets/consoles.webp" alt=""></span>
+        <span class="feature-slide"><img src="carousel-assets/ps5-controller.webp" alt=""></span>
+        <span class="feature-dots" aria-hidden="true"><i class="active"></i><i></i><i></i></span>
+      </a>
+      <a class="feature games-feature feature-carousel" data-feature-carousel href="#game-library" aria-label="جدیدترین بازی‌های روز با زیرنویس فارسی، ایرپاد QCY و استند و پایه شارژ DOBE">
+        <span class="feature-slide is-active"><img src="carousel-assets/game-library.webp" alt="" fetchpriority="high"></span>
+        <span class="feature-slide"><img src="carousel-assets/qcy-earbuds.webp" alt=""></span>
+        <span class="feature-slide"><img src="carousel-assets/dobe-stand.webp" alt=""></span>
+        <span class="feature-dots" aria-hidden="true"><i class="active"></i><i></i><i></i></span>
+      </a>
     </section>
     <section class="section" id="category-showcase"><div class="section-heading"><div><span class="eyebrow">خرید آسان و سریع</span><h2>دسته‌بندی محصولات</h2></div><span class="section-note">دسته موردنظرت را انتخاب کن</span></div><div class="category-cards" id="categoryCards"></div><div class="browse-state" id="browseState" aria-live="polite"><strong>برای شروع، یک دسته‌بندی را انتخاب کنید.</strong><span>پس از انتخاب دسته، زیرشاخه‌های مرتبط و وضعیت موجودی نمایش داده می‌شود.</span></div></section>
     <section class="section game-library" id="game-library"><div class="section-heading"><div><span class="eyebrow">GAME CENTER</span><h2>آرشیو بازی‌ها</h2></div><span class="section-note">لیست بازی‌ها به‌مرور تکمیل می‌شود</span></div><div class="game-tabs" id="gameTabs"></div><div class="game-empty" id="gameEmpty"><div class="empty-icon">◈</div><h3>به‌زودی بازی‌ها اضافه می‌شوند</h3><p>در این بخش فهرست بازی‌های هر پلتفرم همراه با اطلاعات آن‌ها قرار می‌گیرد.</p></div></section>
@@ -124,4 +134,5 @@
   </div><div class="footer-bottom"><span>© تمامی حقوق برای ZANDDIGITAL محفوظ است.</span><span>طراحی‌شده برای تجربه‌ای ساده و سریع</span></div></footer>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" crossorigin="anonymous"></script>
   <script src="script.js"></script>\n  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.90.1"></script>\n  <script src="members.js"></script>
+  <script src="feature-carousel.js"></script>
 </body></html>
