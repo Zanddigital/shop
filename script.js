@@ -48,15 +48,15 @@ const archiveReady=(async()=>{
 })();
 const tabs=document.getElementById("gameTabs");
 const gameEmpty=document.getElementById("gameEmpty");
-tabs.innerHTML=platforms.map(p=>`<button class="game-platform-card" type="button" data-platform="${p.id}" aria-label="مشاهده بازی‌های ${p.name}"><span class="platform-photo"><img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.closest('.platform-photo').classList.add('image-missing');this.remove()"></span><strong>${p.name}</strong><small>${p.desc}</small><span class="platform-credit">منبع تصویر: ${p.credit}</span></button>`).join("");
+tabs.innerHTML=platforms.map(p=>`<button class="game-platform-card" type="button" data-platform="${p.id}" aria-label="مشاهده بازی‌های ${p.name}"><span class="platform-photo"><img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.closest('.platform-photo').classList.add('image-missing');this.remove()"></span><strong>${p.name}</strong><small>${p.desc}</small></button>`).join("");
 /* دریافت تصاویر اختصاصی پلتفرم‌ها از فایل ZIP */
 const platformImagesReady=(async()=>{
   try{
-    const response=await fetch("./ZANDDIGITAL_Platform_Images.zip");
+    const response=await fetch("./ZANDDIGITAL_Platform_Images_v2.zip");
     if(!response.ok)throw new Error("platform images ZIP not found");
     const archive=await JSZip.loadAsync(await response.arrayBuffer());
-    for(const id of ["ps5","xbox","mobile"]){
-      const filename=id==="mobile"?"android":id;
+    for(const id of ["ps5","xbox","mobile","pc"]){
+      const filename=id==="mobile"?"android":id==="pc"?"pc-gaming":id;
       const imageFile=archive.file(`platform-images/${filename}.webp`);
       const imageElement=tabs.querySelector(`[data-platform="${id}"] .platform-photo img`);
       if(imageFile&&imageElement)imageElement.src=URL.createObjectURL(await imageFile.async("blob"));
