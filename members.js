@@ -183,6 +183,8 @@
     }catch(err){status(friendlyError(err),"error");}finally{b.disabled=false;}
   });
 
+  window.zandCheckAuth=async function(){try{if(!supabase)return false;const {data,error}=await supabase.auth.getSession();if(error)throw error;currentUser=data.session?.user||null;return !!currentUser;}catch(error){console.error("Auth check failed:",error);return false;}};
+  window.addEventListener("zand:request-login",event=>{openModal("login");status(event.detail?.message||"برای ادامه خرید وارد حساب کاربری شوید یا ثبت‌نام کنید.","error");});
   async function init(){
     if(!window.supabase?.createClient){setHeader(null,null);return status("اتصال کتابخانه ورود ناموفق بود. صفحه را تازه‌سازی کنید.","error");}
     supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
