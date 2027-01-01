@@ -27,3 +27,32 @@
 .game-platform-card small{display:block;font-size:9px;color:var(--muted);margin:0 3px 4px}
 @media(max-width:900px){.game-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.game-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.platform-art{height:90px}.game-platform-card{padding:7px}.game-platform-card strong{font-size:10px}}
+
+/* Photo-based platform selector and game archive detail view */
+.game-tabs[hidden]{display:none}
+.game-tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.game-platform-card{display:block;overflow:hidden;padding:10px;border:1px solid var(--line);border-radius:15px;background:#fff;text-align:right;color:var(--ink);font:inherit;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s}
+.game-platform-card:hover,.game-platform-card:focus-visible{transform:translateY(-4px);border-color:#8bbdff;box-shadow:0 12px 28px #102d5018;outline:none}
+.platform-photo{height:175px;border-radius:10px;background:linear-gradient(145deg,#e9eef5,#f8faff);display:flex;align-items:center;justify-content:center;overflow:hidden;padding:10px}
+.platform-photo img{width:100%;height:100%;object-fit:contain;display:block}
+.platform-photo.image-missing:after{content:"تصویر دستگاه";color:#778092;font-size:13px}
+.game-platform-card strong{display:block;font-size:14px;margin:11px 5px 2px}
+.game-platform-card small{display:block;font-size:11px;color:var(--muted);margin:0 5px 5px}
+.platform-credit{display:block;margin:5px;font-size:9px;color:#98a1af}
+.game-results{background:#f7f9fc;border:1px solid #e3e9f2;border-radius:14px;padding:18px}
+.game-results-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:18px}
+.game-results-head h3{margin:4px 0 0;font-size:20px}
+.back-platforms{border:1px solid #cbd9eb;background:#fff;color:#24527f;border-radius:9px;padding:10px 13px;font:inherit;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}
+.games-empty-state{text-align:center;background:#fff;border:1px dashed #d7e0ec;border-radius:12px;padding:34px 15px}
+.games-empty-state h3{font-size:15px;margin:8px 0}
+.games-empty-state p{font-size:11px;line-height:2;color:var(--muted);margin:0}
+.game-list-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.game-item{display:grid;grid-template-columns:125px 1fr;gap:13px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px;min-width:0}
+.game-item>img{width:125px;height:165px;object-fit:cover;border-radius:8px;background:#edf1f6}
+.game-item h4{margin:3px 0 10px;font-size:14px}
+.game-item dl{margin:0;display:grid;gap:7px}
+.game-item dl div{display:flex;gap:8px;align-items:baseline;font-size:10px}
+.game-item dt{color:#8b95a5;min-width:48px}
+.game-item dd{margin:0;color:#354155;font-weight:700}
+@media(max-width:900px){.game-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.game-list-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.game-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.platform-photo{height:135px}.game-platform-card strong{font-size:12px}.game-platform-card small{font-size:10px}.game-results{padding:12px}.game-results-head{align-items:flex-start;flex-direction:column}.game-results-head h3{font-size:18px}.game-item{grid-template-columns:100px 1fr;padding:9px;gap:10px}.game-item>img{width:100px;height:140px}.game-item h4{font-size:12px}.game-item dl div{font-size:9px}}
