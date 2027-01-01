@@ -178,6 +178,9 @@
       const row={user_id:currentUser.id,payer_card_number:digits($("payerCardNumber").value).replace(/\D/g,""),payer_name:$("payerName").value.trim(),transfer_date:$("transferDate").value,recipient_name:$("recipientName").value.trim(),destination_bank:$("destinationBank").value.trim(),receipt_path:path};
       if(row.payer_card_number.length!==16)throw new Error("شماره کارت واریز کننده باید ۱۶ رقم باشد.");
       const {error:insertError}=await supabase.from("payment_submissions").insert(row);if(insertError)throw insertError;
+      const {error:reservationError}=await supabase.rpc("mark_my_cart_payment_submitted");
+      if(reservationError){console.warn("Reservation status update failed:",reservationError);status("فیش ثبت شد؛ اما وضعیت رزرو سبد نیازمند بررسی فروشگاه است.","info");}
+      else window.dispatchEvent(new CustomEvent("zand:cart-updated"));
       $("paymentSubmissionForm").reset();$("recipientName").value="معین زندسلیمی";$("destinationBank").value="بلو بانک";$("receiptPreview").hidden=true;
       status("اطلاعات و تصویر فیش با موفقیت ثبت شد.","success");await loadPaymentHistory();
     }catch(err){status(friendlyError(err),"error");}finally{b.disabled=false;}
@@ -187,7 +190,7 @@
   window.addEventListener("zand:request-login",event=>{openModal("login");status(event.detail?.message||"برای ادامه خرید وارد حساب کاربری شوید یا ثبت‌نام کنید.","error");});
   async function init(){
     if(!window.supabase?.createClient){setHeader(null,null);return status("اتصال کتابخانه ورود ناموفق بود. صفحه را تازه‌سازی کنید.","error");}
-    supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+    supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});window.zandSupabase=supabase;
     supabase.auth.onAuthStateChange((event,session)=>{
       if(event==="PASSWORD_RECOVERY"){recoveryMode=true;openModal("password");status("لینک بازیابی تأیید شد. رمز عبور جدید را وارد کنید.","info");}
       else if(event==="SIGNED_OUT"){currentUser=null;currentProfile=null;setHeader(null,null);closeModal();}
