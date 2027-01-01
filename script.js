@@ -22,16 +22,38 @@ function showCategory(category, parent=""){const root=parent||cats.find(c=>c===c
 categoryCards.addEventListener("click",e=>{const b=e.target.closest("[data-main-category]");if(b)showCategory(b.dataset.mainCategory,b.dataset.mainCategory);});
 document.addEventListener("click",e=>{const a=e.target.closest("[data-category]");if(!a)return;showCategory(a.dataset.category);});
 const platforms=[
-  {name:"بازی‌های پلی‌استیشن ۲",short:"PS2",kind:"ps2",desc:"نسل کلاسیک پلی‌استیشن"},
-  {name:"بازی‌های پلی‌استیشن ۴",short:"PS4",kind:"ps4",desc:"آرشیو بازی‌های PS4"},
-  {name:"بازی‌های پلی‌استیشن ۵",short:"PS5",kind:"ps5",desc:"بازی‌های نسل جدید"},
-  {name:"بازی‌های ایکس‌باکس",short:"XBOX",kind:"xbox",desc:"Xbox و سری‌های آن"},
-  {name:"بازی‌های کامپیوتری",short:"PC",kind:"pc",desc:"بازی‌های ویندوز و کامپیوتر"},
-  {name:"بازی‌های موبایلی",short:"MOBILE",kind:"mobile",desc:"بازی‌های اندروید و موبایل"}
+  {id:"ps2",name:"پلی‌استیشن ۲",short:"PS2",desc:"آرشیو بازی‌های کلاسیک",image:"https://commons.wikimedia.org/wiki/Special:FilePath/PS2-slim-console.jpg",source:"https://commons.wikimedia.org/wiki/File:PS2-slim-console.jpg",credit:"Evan-Amos"},
+  {id:"ps4",name:"پلی‌استیشن ۴",short:"PS4",desc:"آرشیو بازی‌های پلی‌استیشن ۴",image:"https://commons.wikimedia.org/wiki/Special:FilePath/PS4-Console-wDS4.png",source:"https://commons.wikimedia.org/wiki/File:PS4-Console-wDS4.png",credit:"Evan-Amos"},
+  {id:"ps5",name:"پلی‌استیشن ۵",short:"PS5",desc:"آرشیو بازی‌های نسل جدید",image:"https://commons.wikimedia.org/wiki/Special:FilePath/PlayStation_5.jpg",source:"https://commons.wikimedia.org/wiki/File:PlayStation_5.jpg",credit:"Rube451"},
+  {id:"xbox",name:"ایکس‌باکس",short:"XBOX",desc:"آرشیو بازی‌های خانواده Xbox",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Xbox_Series_X_2.jpg",source:"https://commons.wikimedia.org/wiki/File:Xbox_Series_X_2.jpg",credit:"Der. Bellemer"},
+  {id:"pc",name:"کامپیوتر",short:"PC",desc:"آرشیو بازی‌های کامپیوتری",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Gaming_pc.jpg",source:"https://commons.wikimedia.org/wiki/File:Gaming_pc.jpg",credit:"Prolete"},
+  {id:"mobile",name:"موبایل",short:"MOBILE",desc:"آرشیو بازی‌های موبایلی",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Android_phones.jpg",source:"https://commons.wikimedia.org/wiki/File:Android_phones.jpg",credit:"Samsung Galaxy Note 10 & Google"}
 ];
+// اطلاعات بازی‌ها در این فهرست ثبت می‌شوند؛ فعلاً بازی‌ای وارد نشده تا مشخصات نادرست نمایش داده نشود.
+const gameCatalog={ps2:[],ps4:[],ps5:[],xbox:[],pc:[],mobile:[]};
 const tabs=document.getElementById("gameTabs");
-tabs.innerHTML=platforms.map((p,i)=>`<button class="game-platform-card ${i===0?"active":""}" type="button" data-platform="${p.name}" aria-pressed="${i===0}"><span class="platform-art ${p.kind}"><b>${p.short}</b><i></i></span><strong>${p.name}</strong><small>${p.desc}</small></button>`).join("");
-tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tabs.querySelectorAll("button").forEach(x=>{const active=x===b;x.classList.toggle("active",active);x.setAttribute("aria-pressed",String(active));});document.querySelector("#gameEmpty h3").textContent=`${b.dataset.platform}؛ فهرست به‌زودی تکمیل می‌شود`;});
+const gameEmpty=document.getElementById("gameEmpty");
+tabs.innerHTML=platforms.map(p=>`<button class="game-platform-card" type="button" data-platform="${p.id}" aria-label="مشاهده بازی‌های ${p.name}"><span class="platform-photo"><img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.closest('.platform-photo').classList.add('image-missing');this.remove()"></span><strong>${p.name}</strong><small>${p.desc}</small><span class="platform-credit">منبع تصویر: ${p.credit}</span></button>`).join("");
+function renderGames(platformId){
+  const platform=platforms.find(p=>p.id===platformId);
+  if(!platform)return;
+  tabs.hidden=true;
+  const games=gameCatalog[platformId]||[];
+  gameEmpty.className="game-results";
+  if(!games.length){
+    gameEmpty.innerHTML=`<div class="game-results-head"><button type="button" class="back-platforms" id="backPlatforms">← بازگشت به پلتفرم‌ها</button><div><span class="eyebrow">GAME ARCHIVE / ${platform.short}</span><h3>${platform.name}</h3></div></div><div class="games-empty-state"><div class="empty-icon">◈</div><h3>هنوز بازی‌ای به این آرشیو اضافه نشده است</h3><p>به‌زودی فهرست بازی‌ها همراه با کاور، حجم، سازنده و رده سنی در این بخش قرار می‌گیرد.</p></div>`;
+  }else{
+    gameEmpty.innerHTML=`<div class="game-results-head"><button type="button" class="back-platforms" id="backPlatforms">← بازگشت به پلتفرم‌ها</button><div><span class="eyebrow">GAME ARCHIVE / ${platform.short}</span><h3>${platform.name}</h3></div></div><div class="game-list-grid">${games.map(game=>`<article class="game-item"><img src="${game.cover}" alt="کاور ${game.name}" loading="lazy"><div class="game-item-info"><h4>${game.name}</h4><dl><div><dt>حجم</dt><dd>${game.size}</dd></div><div><dt>سازنده</dt><dd>${game.developer}</dd></div><div><dt>رده سنی</dt><dd>${game.rating}</dd></div><div><dt>پلتفرم</dt><dd>${platform.short}</dd></div></dl></div></article>`).join("")}</div>`;
+  }
+  document.getElementById("backPlatforms").addEventListener("click",showPlatforms);
+}
+function showPlatforms(){
+  tabs.hidden=false;
+  gameEmpty.className="game-empty";
+  gameEmpty.innerHTML='<div class="empty-icon">◈</div><h3>یک پلتفرم را انتخاب کنید</h3><p>برای مشاهده فهرست بازی‌ها، تصویر کنسول یا دستگاه موردنظرتان را لمس کنید.</p>';
+}
+tabs.addEventListener("click",e=>{const b=e.target.closest("[data-platform]");if(b)renderGames(b.dataset.platform);});
+showPlatforms();
 document.querySelectorAll(".nav-trigger").forEach(b=>b.addEventListener("click",()=>{const item=b.parentElement;document.querySelectorAll(".nav-item").forEach(x=>{if(x!==item)x.classList.remove("open")});item.classList.toggle("open")}));
 document.getElementById("mobileMenu").addEventListener("click",()=>document.getElementById("navInner").classList.toggle("show"));
 document.getElementById("searchForm").addEventListener("submit",e=>{e.preventDefault();const q=searchInput.value.trim();if(!q)return;const found=cats.flatMap(c=>[c,...flatten(catalog[c],[]).map(x=>x)]).filter(x=>x.toLocaleLowerCase("fa").includes(q.toLocaleLowerCase("fa")));if(found.length){showCategory(found[0]);browseState.insertAdjacentHTML("beforeend",`<span>موارد منطبق با جستجوی شما: ${[...new Set(found)].slice(0,12).join("، ")}</span>`);}else{browseState.innerHTML=`<strong>نتیجه‌ای برای «${q.replace(/[&<>"']/g,"")}» پیدا نشد.</strong><span>فعلاً جستجو بین دسته‌بندی‌های ثبت‌شده انجام می‌شود؛ جستجوی محصولات بعد از ورود کالاها فعال خواهد شد.</span>`;}document.getElementById("category-showcase").scrollIntoView({behavior:"smooth"});});
