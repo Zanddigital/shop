@@ -21,11 +21,18 @@ function flatten(value, result=[]){if(Array.isArray(value)){result.push(...value
 function showCategory(category, parent=""){const root=parent||cats.find(c=>c===category)||cats.find(c=>flatten(catalog[c],[]).includes(category))||"دسته‌بندی";const items=parent?flatten(catalog[parent],[]):flatten(catalog[root],[]);const matches=items.filter(x=>x===category||x.startsWith(category));browseState.innerHTML=`<strong>${category}</strong><span>زیرشاخه‌های مرتبط: ${(matches.length?matches:[category]).join("، ")}</span><small>هنوز محصولی در این دسته ثبت نشده است؛ در مرحله بعد کاتالوگ و موجودی کالاها را اضافه می‌کنیم.</small>`;browseState.scrollIntoView({behavior:"smooth",block:"nearest"});}
 categoryCards.addEventListener("click",e=>{const b=e.target.closest("[data-main-category]");if(b)showCategory(b.dataset.mainCategory,b.dataset.mainCategory);});
 document.addEventListener("click",e=>{const a=e.target.closest("[data-category]");if(!a)return;showCategory(a.dataset.category);});
-const platforms=["بازی‌های پلی‌استیشن ۲","بازی‌های پلی‌استیشن ۴","بازی‌های پلی‌استیشن ۵","بازی‌های ایکس‌باکس","بازی‌های کامپیوتری","بازی‌های موبایلی"];
+const platforms=[
+  {name:"بازی‌های پلی‌استیشن ۲",short:"PS2",kind:"ps2",desc:"نسل کلاسیک پلی‌استیشن"},
+  {name:"بازی‌های پلی‌استیشن ۴",short:"PS4",kind:"ps4",desc:"آرشیو بازی‌های PS4"},
+  {name:"بازی‌های پلی‌استیشن ۵",short:"PS5",kind:"ps5",desc:"بازی‌های نسل جدید"},
+  {name:"بازی‌های ایکس‌باکس",short:"XBOX",kind:"xbox",desc:"Xbox و سری‌های آن"},
+  {name:"بازی‌های کامپیوتری",short:"PC",kind:"pc",desc:"بازی‌های ویندوز و کامپیوتر"},
+  {name:"بازی‌های موبایلی",short:"MOBILE",kind:"mobile",desc:"بازی‌های اندروید و موبایل"}
+];
 const tabs=document.getElementById("gameTabs");
-tabs.innerHTML=platforms.map((p,i)=>`<button class="game-tab ${i===0?"active":""}" type="button" data-platform="${p}" aria-pressed="${i===0}">${p}</button>`).join("");
+tabs.innerHTML=platforms.map((p,i)=>`<button class="game-platform-card ${i===0?"active":""}" type="button" data-platform="${p.name}" aria-pressed="${i===0}"><span class="platform-art ${p.kind}"><b>${p.short}</b><i></i></span><strong>${p.name}</strong><small>${p.desc}</small></button>`).join("");
 tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tabs.querySelectorAll("button").forEach(x=>{const active=x===b;x.classList.toggle("active",active);x.setAttribute("aria-pressed",String(active));});document.querySelector("#gameEmpty h3").textContent=`${b.dataset.platform}؛ فهرست به‌زودی تکمیل می‌شود`;});
 document.querySelectorAll(".nav-trigger").forEach(b=>b.addEventListener("click",()=>{const item=b.parentElement;document.querySelectorAll(".nav-item").forEach(x=>{if(x!==item)x.classList.remove("open")});item.classList.toggle("open")}));
 document.getElementById("mobileMenu").addEventListener("click",()=>document.getElementById("navInner").classList.toggle("show"));
 document.getElementById("searchForm").addEventListener("submit",e=>{e.preventDefault();const q=searchInput.value.trim();if(!q)return;const found=cats.flatMap(c=>[c,...flatten(catalog[c],[]).map(x=>x)]).filter(x=>x.toLocaleLowerCase("fa").includes(q.toLocaleLowerCase("fa")));if(found.length){showCategory(found[0]);browseState.insertAdjacentHTML("beforeend",`<span>موارد منطبق با جستجوی شما: ${[...new Set(found)].slice(0,12).join("، ")}</span>`);}else{browseState.innerHTML=`<strong>نتیجه‌ای برای «${q.replace(/[&<>"']/g,"")}» پیدا نشد.</strong><span>فعلاً جستجو بین دسته‌بندی‌های ثبت‌شده انجام می‌شود؛ جستجوی محصولات بعد از ورود کالاها فعال خواهد شد.</span>`;}document.getElementById("category-showcase").scrollIntoView({behavior:"smooth"});});
-document.getElementById("hostButton").addEventListener("click",e=>{e.preventDefault();document.getElementById("ps-host").scrollIntoView({behavior:"smooth"});});
+
