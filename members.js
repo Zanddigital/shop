@@ -152,6 +152,7 @@
   });
 
   $("openPaymentSubmissions").addEventListener("click",()=>{show("payments");loadPaymentHistory().catch(e=>status(friendlyError(e),"error"));});
+  $("headerOpenPayments").addEventListener("click",()=>{ $("memberHeaderMenu").hidden=true; openModal("payments"); loadPaymentHistory().catch(e=>status(friendlyError(e),"error")); });
   window.addEventListener("zand:open-payments",()=>{if(!currentUser){openModal("login");status("برای ثبت فیش ابتدا وارد حساب کاربری شوید.","info");return;}openModal("payments");loadPaymentHistory().catch(e=>status(friendlyError(e),"error"));});
   $("backToMemberAccount").addEventListener("click",()=>show("account"));
   $("receiptImage").addEventListener("change",()=>{const f=$("receiptImage").files[0],host=$("receiptPreview");host.innerHTML="";host.hidden=!f;if(f){const img=document.createElement("img");img.alt="پیش‌نمایش فیش";img.src=URL.createObjectURL(f);host.appendChild(img);}});
