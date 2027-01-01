@@ -196,3 +196,19 @@ body.member-modal-open{overflow:hidden}
 .payment-history-item{display:grid;gap:5px;border:1px solid #e6ebf2;border-radius:10px;padding:12px;margin:9px 0;font-size:10px;color:#657186}
 .payment-history-item strong{font-size:12px;color:#243148}.payment-history-item a{color:#1479ed;font-weight:800}
 @media(max-width:600px){.payment-panel{padding:15px}.payment-method{padding:12px}.bank-detail{align-items:flex-start}.bank-detail strong{min-width:100%;order:3}}
+
+
+/* Payment popups: centered overlays with explicit back navigation */
+.payment-modal{z-index:1300}
+.payment-panel{position:relative;max-height:88vh;overflow-y:auto}
+.transfer-details-modal[hidden]{display:none!important}
+.transfer-details-modal{position:fixed;inset:0;z-index:1400;background:#07111dcc;display:flex;align-items:center;justify-content:center;padding:16px}
+.transfer-details-panel{width:min(500px,100%);max-height:88vh;overflow:auto;background:#fff;border-radius:17px;padding:20px;box-shadow:0 25px 70px #0006}
+.blubank-logo{width:72px;height:46px;display:grid;place-items:center;flex:none}
+.blubank-logo svg{width:100%;height:100%;display:block}
+.payment-back-button{width:100%;min-height:42px;margin-top:8px;border:1px solid #dce4ef;border-radius:9px;background:#f4f7fb;color:#40516a;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.payment-method{min-height:76px}
+.payment-submission-form{border:1px solid #dce5f0;border-radius:13px;background:#fff;padding:17px;box-shadow:0 8px 26px #10243d0b}
+.payment-submission-form h3{margin-top:0}
+.payment-submission-form .member-back{margin-top:12px}
+@media(max-width:600px){.transfer-details-panel,.payment-panel{padding:15px;max-height:90vh}.payment-method{padding:12px;gap:10px}}
