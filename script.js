@@ -29,21 +29,43 @@ const platforms=[
   {id:"pc",name:"کامپیوتر",short:"PC",desc:"آرشیو بازی‌های کامپیوتری",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Gaming_pc.jpg",source:"https://commons.wikimedia.org/wiki/File:Gaming_pc.jpg",credit:"Prolete"},
   {id:"mobile",name:"موبایل",short:"MOBILE",desc:"آرشیو بازی‌های موبایلی",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Android_phones.jpg",source:"https://commons.wikimedia.org/wiki/File:Android_phones.jpg",credit:"Samsung Galaxy Note 10 & Google"}
 ];
-// اطلاعات بازی‌ها در این فهرست ثبت می‌شوند؛ فعلاً بازی‌ای وارد نشده تا مشخصات نادرست نمایش داده نشود.
+// بارگذاری آرشیو PS4 از فایل ZIP ذخیره‌شده در مخزن
 const gameCatalog={ps2:[],ps4:[],ps5:[],xbox:[],pc:[],mobile:[]};
+const archiveReady=(async()=>{
+  try{
+    const [jsonResponse,zipResponse]=await Promise.all([fetch("./games-ps4.json"),fetch("./ZANDDIGITAL_PS4_Archive_Assets.zip")]);
+    if(!jsonResponse.ok||!zipResponse.ok)throw new Error("دریافت فایل‌های آرشیو ناموفق بود");
+    const records=await jsonResponse.json();
+    const zip=await JSZip.loadAsync(await zipResponse.arrayBuffer());
+    gameCatalog.ps4=await Promise.all(records.map(async game=>{
+      const file=zip.file(game.cover);
+      if(!file)return null;
+      return {...game,cover:URL.createObjectURL(await file.async("blob"))};
+    }));
+    gameCatalog.ps4=gameCatalog.ps4.filter(Boolean);
+    return true;
+  }catch(error){console.error("PS4 archive load error:",error);return false;}
+})();
 const tabs=document.getElementById("gameTabs");
 const gameEmpty=document.getElementById("gameEmpty");
 tabs.innerHTML=platforms.map(p=>`<button class="game-platform-card" type="button" data-platform="${p.id}" aria-label="مشاهده بازی‌های ${p.name}"><span class="platform-photo"><img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.closest('.platform-photo').classList.add('image-missing');this.remove()"></span><strong>${p.name}</strong><small>${p.desc}</small><span class="platform-credit">منبع تصویر: ${p.credit}</span></button>`).join("");
-function renderGames(platformId){
+async function renderGames(platformId){
   const platform=platforms.find(p=>p.id===platformId);
   if(!platform)return;
   tabs.hidden=true;
-  const games=gameCatalog[platformId]||[];
   gameEmpty.className="game-results";
+  const head=`<div class="game-results-head"><button type="button" class="back-platforms" id="backPlatforms">← بازگشت به پلتفرم‌ها</button><div><span class="eyebrow">GAME ARCHIVE / ${platform.short}</span><h3>${platform.name}</h3></div></div>`;
+  gameEmpty.innerHTML=head+`<div class="games-empty-state"><h3>در حال بارگذاری آرشیو...</h3><p>لطفاً چند لحظه صبر کنید.</p></div>`;
+  document.getElementById("backPlatforms").addEventListener("click",showPlatforms);
+  if(platformId==="ps4" && !(await archiveReady)){
+    gameEmpty.querySelector(".games-empty-state").innerHTML="<h3>بارگذاری آرشیو انجام نشد</h3><p>اتصال اینترنت را بررسی و صفحه را دوباره بارگذاری کنید.</p>";
+    return;
+  }
+  const games=gameCatalog[platformId]||[];
   if(!games.length){
-    gameEmpty.innerHTML=`<div class="game-results-head"><button type="button" class="back-platforms" id="backPlatforms">← بازگشت به پلتفرم‌ها</button><div><span class="eyebrow">GAME ARCHIVE / ${platform.short}</span><h3>${platform.name}</h3></div></div><div class="games-empty-state"><div class="empty-icon">◈</div><h3>هنوز بازی‌ای به این آرشیو اضافه نشده است</h3><p>به‌زودی فهرست بازی‌ها همراه با کاور، حجم، سازنده و رده سنی در این بخش قرار می‌گیرد.</p></div>`;
+    gameEmpty.innerHTML=head+`<div class="games-empty-state"><div class="empty-icon">◈</div><h3>هنوز بازی‌ای به این آرشیو اضافه نشده است</h3><p>فهرست بازی‌های این پلتفرم به‌زودی تکمیل می‌شود.</p></div>`;
   }else{
-    gameEmpty.innerHTML=`<div class="game-results-head"><button type="button" class="back-platforms" id="backPlatforms">← بازگشت به پلتفرم‌ها</button><div><span class="eyebrow">GAME ARCHIVE / ${platform.short}</span><h3>${platform.name}</h3></div></div><div class="game-list-grid">${games.map(game=>`<article class="game-item"><img src="${game.cover}" alt="کاور ${game.name}" loading="lazy"><div class="game-item-info"><h4>${game.name}</h4><dl><div><dt>حجم</dt><dd>${game.size}</dd></div><div><dt>سازنده</dt><dd>${game.developer}</dd></div><div><dt>رده سنی</dt><dd>${game.rating}</dd></div><div><dt>پلتفرم</dt><dd>${platform.short}</dd></div></dl></div></article>`).join("")}</div>`;
+    gameEmpty.innerHTML=head+`<div class="game-list-grid">${games.map(game=>`<article class="game-item"><img src="${game.cover}" alt="کاور ${game.title}" loading="lazy"><div class="game-item-info"><h4>${game.title}</h4><dl><div><dt>حجم بازی</dt><dd>${game.size||"؟!"}</dd></div><div><dt>رده سنی</dt><dd>${game.ageRating||"nn"}</dd></div><div><dt>پلتفرم</dt><dd>PS4</dd></div></dl></div></article>`).join("")}</div>`;
   }
   document.getElementById("backPlatforms").addEventListener("click",showPlatforms);
 }
