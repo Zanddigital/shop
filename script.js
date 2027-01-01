@@ -22,12 +22,12 @@ function showCategory(category, parent=""){const root=parent||cats.find(c=>c===c
 categoryCards.addEventListener("click",e=>{const b=e.target.closest("[data-main-category]");if(b)showCategory(b.dataset.mainCategory,b.dataset.mainCategory);});
 document.addEventListener("click",e=>{const a=e.target.closest("[data-category]");if(!a)return;showCategory(a.dataset.category);});
 const platforms=[
-  {id:"ps2",name:"پلی‌استیشن ۲",short:"PS2",desc:"آرشیو بازی‌های کلاسیک",image:"https://commons.wikimedia.org/wiki/Special:FilePath/PS2-slim-console.jpg",source:"https://commons.wikimedia.org/wiki/File:PS2-slim-console.jpg",credit:"Evan-Amos"},
-  {id:"ps4",name:"پلی‌استیشن ۴",short:"PS4",desc:"آرشیو بازی‌های پلی‌استیشن ۴",image:"https://commons.wikimedia.org/wiki/Special:FilePath/PS4-Console-wDS4.png",source:"https://commons.wikimedia.org/wiki/File:PS4-Console-wDS4.png",credit:"Evan-Amos"},
-  {id:"ps5",name:"پلی‌استیشن ۵",short:"PS5",desc:"آرشیو بازی‌های نسل جدید",image:"https://commons.wikimedia.org/wiki/Special:FilePath/PlayStation_5.jpg",source:"https://commons.wikimedia.org/wiki/File:PlayStation_5.jpg",credit:"Rube451"},
-  {id:"xbox",name:"ایکس‌باکس",short:"XBOX",desc:"آرشیو بازی‌های خانواده Xbox",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Xbox_Series_X_2.jpg",source:"https://commons.wikimedia.org/wiki/File:Xbox_Series_X_2.jpg",credit:"Der. Bellemer"},
-  {id:"pc",name:"کامپیوتر",short:"PC",desc:"آرشیو بازی‌های کامپیوتری",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Gaming_pc.jpg",source:"https://commons.wikimedia.org/wiki/File:Gaming_pc.jpg",credit:"Prolete"},
-  {id:"mobile",name:"موبایل",short:"MOBILE",desc:"آرشیو بازی‌های موبایلی",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Android_phones.jpg",source:"https://commons.wikimedia.org/wiki/File:Android_phones.jpg",credit:"Samsung Galaxy Note 10 & Google"}
+  {id:"ps2",name:"پلی‌استیشن ۲",short:"PS2",desc:"آرشیو بازی‌های کلاسیک",image:"https://commons.wikimedia.org/wiki/Special:FilePath/PS2-slim-console.jpg"},
+  {id:"ps4",name:"پلی‌استیشن ۴",short:"PS4",desc:"آرشیو بازی‌های پلی‌استیشن ۴",image:"https://commons.wikimedia.org/wiki/Special:FilePath/PS4-Console-wDS4.png"},
+  {id:"ps5",name:"پلی‌استیشن ۵",short:"PS5",desc:"آرشیو بازی‌های نسل جدید",image:"https://commons.wikimedia.org/wiki/Special:FilePath/PlayStation_5.jpg"},
+  {id:"xbox",name:"ایکس‌باکس",short:"XBOX",desc:"آرشیو بازی‌های خانواده Xbox",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Xbox_Series_X_2.jpg"},
+  {id:"pc",name:"کامپیوتر",short:"PC",desc:"آرشیو بازی‌های کامپیوتری",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Gaming_pc.jpg"},
+  {id:"mobile",name:"موبایل",short:"MOBILE",desc:"آرشیو بازی‌های موبایلی",image:"https://commons.wikimedia.org/wiki/Special:FilePath/Android_phones.jpg"}
 ];
 // بارگذاری آرشیو PS4 از فایل ZIP ذخیره‌شده در مخزن
 const gameCatalog={ps2:[],ps4:[],ps5:[],xbox:[],pc:[],mobile:[]};
