@@ -5,7 +5,7 @@
   const $ = (id) => document.getElementById(id);
   const statusBox = $("memberStatus");
   const modal = $("member-area");
-  const forms = ["memberLoginForm","memberSignupForm","memberResetForm","memberUsernameHelp","memberPasswordForm","memberProfileForm","memberAccount"];
+  const forms = ["memberLoginForm","memberSignupForm","memberResetForm","memberUsernameHelp","memberPasswordForm","memberProfileForm","memberAccount","paymentSubmissionForm"];
   let supabase, currentUser = null, currentProfile = null, recoveryMode = false;
   function status(message,type="info"){statusBox.textContent=message;statusBox.className="member-status show "+type;}
   function clearStatus(){statusBox.textContent="";statusBox.className="member-status";}
@@ -13,9 +13,9 @@
   function closeModal(){modal.hidden=true;$("memberHeaderMenu").hidden=true;document.body.classList.remove("member-modal-open");}
   function show(view){
     clearStatus();forms.forEach(id=>$(id).hidden=true);
-    const map={login:"memberLoginForm",signup:"memberSignupForm",reset:"memberResetForm","username-help":"memberUsernameHelp",password:"memberPasswordForm",profile:"memberProfileForm",account:"memberAccount"};
+    const map={login:"memberLoginForm",signup:"memberSignupForm",reset:"memberResetForm","username-help":"memberUsernameHelp",password:"memberPasswordForm",profile:"memberProfileForm",account:"memberAccount",payments:"paymentSubmissionForm"};
     if(map[view])$(map[view]).hidden=false;
-    $("memberActions").hidden=["account","password","profile"].includes(view);
+    $("memberActions").hidden=["account","password","profile","payments"].includes(view);
   }
   function digits(v){return String(v||"").replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));}
   function validUsername(v){return /^[A-Za-z0-9_]{3,24}$/.test(v);}
@@ -150,6 +150,36 @@
       renderAccount(currentUser,data);closeModal();status("اطلاعات نمایه با موفقیت ذخیره شد.","success");
     }catch(err){status(friendlyError(err),"error");}finally{b.disabled=false;}
   });
+
+  $("openPaymentSubmissions").addEventListener("click",()=>{show("payments");loadPaymentHistory().catch(e=>status(friendlyError(e),"error"));});
+  $("backToMemberAccount").addEventListener("click",()=>show("account"));
+  $("receiptImage").addEventListener("change",()=>{const f=$("receiptImage").files[0],host=$("receiptPreview");host.innerHTML="";host.hidden=!f;if(f){const img=document.createElement("img");img.alt="پیش‌نمایش فیش";img.src=URL.createObjectURL(f);host.appendChild(img);}});
+  async function loadPaymentHistory(){
+    const host=$("paymentHistory");host.innerHTML="<h4>سوابق پیش پرداخت / پرداخت</h4><p>در حال بارگذاری...</p>";
+    const {data,error}=await supabase.from("payment_submissions").select("id,payer_card_number,payer_name,transfer_date,recipient_name,destination_bank,receipt_path,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false});
+    if(error)throw error;
+    if(!data.length){host.innerHTML="<h4>سوابق پیش پرداخت / پرداخت</h4><p>هنوز فیشی ثبت نکرده‌اید.</p>";return;}
+    const entries=await Promise.all(data.map(async item=>{const {data:signed,error:signError}=await supabase.storage.from("payment-receipts").createSignedUrl(item.receipt_path,3600);return {item,url:signError?null:signed.signedUrl};}));
+    host.innerHTML="<h4>سوابق پیش پرداخت / پرداخت</h4>"+entries.map(({item,url})=>'<article class="payment-history-item"><strong>'+escapeHtml(item.payer_name)+'</strong><span>تاریخ واریز: '+escapeHtml(item.transfer_date)+'</span><span>شماره کارت: '+escapeHtml(item.payer_card_number)+'</span><span>بانک مقصد: '+escapeHtml(item.destination_bank)+'</span>'+(url?'<a href="'+url+'" target="_blank" rel="noopener">مشاهده فیش ارسالی</a>':'<small>تصویر فعلاً قابل دریافت نیست.</small>')+'</article>').join("");
+  }
+  function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+  $("paymentSubmissionForm").addEventListener("submit",async e=>{
+    e.preventDefault();if(!currentUser)return status("ابتدا وارد حساب کاربری شوید.","error");
+    const file=$("receiptImage").files[0];if(!file)return status("لطفاً تصویر فیش واریزی را انتخاب کنید.","error");
+    if(file.size>5*1024*1024)return status("حجم تصویر باید کمتر از ۵ مگابایت باشد.","error");
+    if(!["image/jpeg","image/png","image/webp"].includes(file.type))return status("فقط تصویر JPG، PNG یا WEBP مجاز است.","error");
+    const b=e.submitter;b.disabled=true;
+    const path=currentUser.id+"/"+Date.now()+"-"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+    try{
+      const {error:uploadError}=await supabase.storage.from("payment-receipts").upload(path,file,{contentType:file.type,upsert:false});if(uploadError)throw uploadError;
+      const row={user_id:currentUser.id,payer_card_number:digits($("payerCardNumber").value).replace(/\D/g,""),payer_name:$("payerName").value.trim(),transfer_date:$("transferDate").value,recipient_name:$("recipientName").value.trim(),destination_bank:$("destinationBank").value.trim(),receipt_path:path};
+      if(row.payer_card_number.length!==16)throw new Error("شماره کارت واریز کننده باید ۱۶ رقم باشد.");
+      const {error:insertError}=await supabase.from("payment_submissions").insert(row);if(insertError)throw insertError;
+      $("paymentSubmissionForm").reset();$("recipientName").value="معین زندسلیمی";$("destinationBank").value="بلو بانک";$("receiptPreview").hidden=true;
+      status("اطلاعات و تصویر فیش با موفقیت ثبت شد.","success");await loadPaymentHistory();
+    }catch(err){status(friendlyError(err),"error");}finally{b.disabled=false;}
+  });
+
   async function init(){
     if(!window.supabase?.createClient){setHeader(null,null);return status("اتصال کتابخانه ورود ناموفق بود. صفحه را تازه‌سازی کنید.","error");}
     supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
