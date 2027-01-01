@@ -4,235 +4,166 @@
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_QOg4gJ0SMuOuskkN1EmzMg_NIpzvSa_";
   const $ = (id) => document.getElementById(id);
   const statusBox = $("memberStatus");
+  const modal = $("member-area");
   const forms = ["memberLoginForm","memberSignupForm","memberResetForm","memberUsernameHelp","memberPasswordForm","memberProfileForm","memberAccount"];
-  let supabase;
-  let currentUser = null;
-  let currentProfile = null;
-  let recoveryMode = false;
-
-  function status(message, type="info") {
-    statusBox.textContent = message;
-    statusBox.className = "member-status show " + type;
+  let supabase, currentUser = null, currentProfile = null, recoveryMode = false;
+  function status(message,type="info"){statusBox.textContent=message;statusBox.className="member-status show "+type;}
+  function clearStatus(){statusBox.textContent="";statusBox.className="member-status";}
+  function openModal(view="login"){modal.hidden=false;show(view);document.body.classList.add("member-modal-open");}
+  function closeModal(){modal.hidden=true;$("memberHeaderMenu").hidden=true;document.body.classList.remove("member-modal-open");}
+  function show(view){
+    clearStatus();forms.forEach(id=>$(id).hidden=true);
+    const map={login:"memberLoginForm",signup:"memberSignupForm",reset:"memberResetForm","username-help":"memberUsernameHelp",password:"memberPasswordForm",profile:"memberProfileForm",account:"memberAccount"};
+    if(map[view])$(map[view]).hidden=false;
+    $("memberActions").hidden=["account","password","profile"].includes(view);
   }
-  function clearStatus() {
-    statusBox.textContent = "";
-    statusBox.className = "member-status";
+  function digits(v){return String(v||"").replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));}
+  function validUsername(v){return /^[A-Za-z0-9_]{3,24}$/.test(v);}
+  function validateOptional(v,len,label){const x=digits(v).replace(/\D/g,"");return !x||x.length===len?null:label+" باید "+len+" رقم باشد.";}
+  function profilePayload(prefix){
+    return {
+      full_name:$(prefix+"FullName").value.trim(),
+      username:$(prefix+"Username").value.trim(),
+      phone:$(prefix+"Phone").value.trim(),
+      address:$(prefix+"Address").value.trim(),
+      postal_code:digits($(prefix+"PostalCode").value).replace(/\D/g,""),
+      national_id:digits($(prefix+"NationalId").value).replace(/\D/g,""),
+      birth_date:$(prefix+"BirthDate").value||null
+    };
   }
-  function show(view) {
-    clearStatus();
-    forms.forEach(id => $(id).hidden = true);
-    const map = {login:"memberLoginForm",signup:"memberSignupForm",reset:"memberResetForm","username-help":"memberUsernameHelp",password:"memberPasswordForm",profile:"memberProfileForm",account:"memberAccount"};
-    if (map[view]) $(map[view]).hidden = false;
-    $("memberActions").hidden = view === "account" || view === "password" || view === "profile";
-  }
-  function friendlyError(error) {
-    const message = String(error?.message || "");
-    if (/Invalid login credentials/i.test(message)) return "ایمیل یا رمز عبور صحیح نیست.";
-    if (/User already registered/i.test(message)) return "این ایمیل قبلاً ثبت‌نام کرده است؛ از بخش ورود استفاده کنید.";
-    if (/duplicate key|unique constraint/i.test(message)) return "این نام کاربری قبلاً انتخاب شده است؛ نام دیگری وارد کنید.";
-    if (/password should be at least/i.test(message)) return "رمز عبور باید حداقل ۸ کاراکتر باشد.";
-    if (/email not confirmed/i.test(message)) return "ابتدا ایمیل خود را از طریق لینک تأیید ارسال‌شده تأیید کنید.";
-    if (/rate limit|too many requests/i.test(message)) return "تعداد درخواست‌ها زیاد شده است؛ کمی بعد دوباره تلاش کنید.";
-    return message || "خطایی رخ داد. لطفاً دوباره تلاش کنید.";
-  }
-  function validUsername(value) {
-    return /^[A-Za-z0-9_]{3,24}$/.test(value);
-  }
-  async function loadProfile(user) {
-    const { data, error } = await supabase.from("profiles").select("id,username,full_name").eq("id",user.id).maybeSingle();
-    if (error) throw error;
-    if (data) return data;
-    const metadata = user.user_metadata || {};
-    const username = String(metadata.username || "").trim();
-    const fullName = String(metadata.full_name || "").trim();
-    $("profileUsername").value = username;
-    $("profileFullName").value = fullName;
-    $("memberProfileTitle").textContent = "تکمیل اطلاعات حساب";
-    show("profile");
-    status("ایمیل شما تأیید شده است. برای تکمیل عضویت، نام کاربری و نام نمایشی را تأیید کنید.", "info");
+  function validateProfile(p){
+    if(!validUsername(p.username))return "نام کاربری باید ۳ تا ۲۴ کاراکتر انگلیسی، عدد یا زیرخط باشد.";
+    let e=validateOptional(p.postal_code,10,"کد پستی");if(e)return e;
+    e=validateOptional(p.national_id,10,"کد ملی");if(e)return e;
     return null;
   }
-  function renderAccount(user, profile) {
-    currentUser = user;
-    currentProfile = profile;
-    $("accountFullName").textContent = profile.full_name || "—";
-    $("accountUsername").textContent = profile.username;
-    $("accountEmail").textContent = user.email || "—";
+  function fillProfile(prefix,p){
+    $(prefix+"FullName").value=p.full_name||"";
+    $(prefix+"Username").value=p.username||"";
+    $(prefix+"Phone").value=p.phone||"";
+    $(prefix+"Address").value=p.address||"";
+    $(prefix+"PostalCode").value=p.postal_code||"";
+    $(prefix+"NationalId").value=p.national_id||"";
+    $(prefix+"BirthDate").value=p.birth_date||"";
+  }
+  function setHeader(user,profile){
+    const label=$("headerMemberLabel"),icon=$("headerMemberIcon");
+    if(user){
+      label.textContent=(profile?.full_name||profile?.username||user.email?.split("@")[0]||"حساب").slice(0,18);
+      icon.textContent="●";
+      $("headerMemberButton").classList.add("is-signed-in");
+    }else{
+      label.textContent="ورود / عضویت";icon.textContent="♙";
+      $("headerMemberButton").classList.remove("is-signed-in");
+    }
+  }
+  function friendlyError(error){
+    const m=String(error?.message||"");
+    if(/Invalid login credentials/i.test(m))return "ایمیل یا رمز عبور صحیح نیست.";
+    if(/User already registered/i.test(m))return "این ایمیل قبلاً ثبت‌نام کرده است؛ از بخش ورود استفاده کنید.";
+    if(/duplicate key|unique constraint/i.test(m))return "این نام کاربری قبلاً انتخاب شده است؛ نام دیگری وارد کنید.";
+    if(/password should be at least/i.test(m))return "رمز عبور باید حداقل ۸ کاراکتر باشد.";
+    if(/email not confirmed/i.test(m))return "ابتدا ایمیل خود را از طریق لینک تأیید ارسال‌شده تأیید کنید.";
+    if(/rate limit|too many requests/i.test(m))return "تعداد درخواست‌ها زیاد شده است؛ کمی بعد دوباره تلاش کنید.";
+    return m||"خطایی رخ داد. لطفاً دوباره تلاش کنید.";
+  }
+  async function loadProfile(user){
+    const {data,error}=await supabase.from("profiles").select("id,username,full_name,phone,address,postal_code,national_id,birth_date").eq("id",user.id).maybeSingle();
+    if(error)throw error;
+    if(data)return data;
+    const meta=user.user_metadata||{};
+    fillProfile("profile",{full_name:meta.full_name,username:meta.username,phone:meta.phone,address:meta.address,postal_code:meta.postal_code,national_id:meta.national_id,birth_date:meta.birth_date});
+    $("memberProfileTitle").textContent="تکمیل اطلاعات حساب";
+    openModal("profile");
+    status("ایمیل شما تأیید شده است. اطلاعات نمایه خود را تکمیل کنید.","info");
+    return null;
+  }
+  function renderAccount(user,profile){
+    currentUser=user;currentProfile=profile;setHeader(user,profile);
+    $("accountFullName").textContent=profile.full_name||"—";
+    $("accountUsername").textContent=profile.username||"—";
+    $("accountEmail").textContent=user.email||"—";
     show("account");
   }
-  async function refreshAccount() {
-    const { data: { user }, error } = await supabase.auth.getUser();
-    if (error) throw error;
-    if (!user) {
-      currentUser = null;
-      currentProfile = null;
-      show("login");
-      return;
-    }
-    currentUser = user;
-    const profile = await loadProfile(user);
-    if (profile) renderAccount(user,profile);
+  async function refreshAccount(){
+    const {data:{user},error}=await supabase.auth.getUser();if(error)throw error;
+    if(!user){currentUser=null;currentProfile=null;setHeader(null,null);show("login");return;}
+    currentUser=user;
+    const profile=await loadProfile(user);
+    if(profile)renderAccount(user,profile);
   }
-
-  $("memberActions").addEventListener("click", (event) => {
-    const button = event.target.closest("[data-member-view]");
-    if (button) show(button.dataset.memberView);
+  $("headerMemberButton").addEventListener("click",()=>{
+    if(currentUser){$("memberHeaderMenu").hidden=!$("memberHeaderMenu").hidden;}
+    else openModal("login");
   });
-  document.querySelectorAll("[data-member-view]").forEach(button => {
-    if (button.closest("#memberActions")) return;
-    button.addEventListener("click", () => show(button.dataset.memberView));
+  $("headerEditProfile").addEventListener("click",()=>{
+    $("memberHeaderMenu").hidden=true;
+    if(currentProfile)fillProfile("profile",currentProfile);
+    $("memberProfileTitle").textContent="تغییرات نمایه";
+    openModal("profile");
   });
-
-  $("memberLoginForm").addEventListener("submit", async (event) => {
-    event.preventDefault();
-    const email = $("loginEmail").value.trim();
-    const password = $("loginPassword").value;
-    const button = event.submitter;
-    button.disabled = true;
-    try {
-      const { error } = await supabase.auth.signInWithPassword({email,password});
-      if (error) throw error;
-      await refreshAccount();
-      status("با موفقیت وارد حساب کاربری شدید.", "success");
-    } catch (error) {
-      status(friendlyError(error),"error");
-    } finally { button.disabled = false; }
+  $("headerSignOut").addEventListener("click",async()=>{
+    $("memberHeaderMenu").hidden=true;
+    try{const {error}=await supabase.auth.signOut();if(error)throw error;currentUser=null;currentProfile=null;setHeader(null,null);closeModal();status("از حساب کاربری خارج شدید.","success");}
+    catch(e){openModal("login");status(friendlyError(e),"error");}
   });
-
-  $("memberSignupForm").addEventListener("submit", async (event) => {
-    event.preventDefault();
-    const full_name = $("signupFullName").value.trim();
-    const username = $("signupUsername").value.trim();
-    const email = $("signupEmail").value.trim();
-    const password = $("signupPassword").value;
-    if (!validUsername(username)) return status("نام کاربری باید ۳ تا ۲۴ کاراکتر انگلیسی، عدد یا زیرخط باشد.","error");
-    const button = event.submitter;
-    button.disabled = true;
-    try {
-      const redirectTo = window.location.origin + window.location.pathname + "#member-area";
-      const { data, error } = await supabase.auth.signUp({
-        email,password,
-        options:{emailRedirectTo:redirectTo,data:{username,full_name}}
-      });
-      if (error) throw error;
-      if (data.session) {
-        await refreshAccount();
-        status("حساب شما ساخته شد و وارد شدید.","success");
-      } else {
-        show("login");
-        $("loginEmail").value = email;
-        status("ثبت‌نام انجام شد. برای فعال‌سازی حساب، لینک تأیید را از ایمیل خود باز کنید؛ سپس با ایمیل و رمز عبور وارد شوید.","success");
-      }
-    } catch (error) {
-      status(friendlyError(error),"error");
-    } finally { button.disabled = false; }
+  $("closeMemberModal").addEventListener("click",closeModal);
+  modal.addEventListener("click",e=>{if(e.target===modal)closeModal();});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!modal.hidden)closeModal();});
+  $("memberActions").addEventListener("click",e=>{const b=e.target.closest("[data-member-view]");if(b)show(b.dataset.memberView);});
+  document.querySelectorAll("[data-member-view]").forEach(b=>{if(!b.closest("#memberActions"))b.addEventListener("click",()=>show(b.dataset.memberView));});
+  $("memberLoginForm").addEventListener("submit",async e=>{
+    e.preventDefault();const button=e.submitter;button.disabled=true;
+    try{const {error}=await supabase.auth.signInWithPassword({email:$("loginEmail").value.trim(),password:$("loginPassword").value});if(error)throw error;await refreshAccount();if(!modal.querySelector("#memberProfileForm").hidden){return;}closeModal();status("با موفقیت وارد حساب کاربری شدید.","success");}
+    catch(err){status(friendlyError(err),"error");}finally{button.disabled=false;}
   });
-
-  $("memberResetForm").addEventListener("submit", async (event) => {
-    event.preventDefault();
-    const email = $("resetEmail").value.trim();
-    const button = event.submitter;
-    button.disabled = true;
-    try {
-      const redirectTo = window.location.origin + window.location.pathname + "#member-area";
-      const { error } = await supabase.auth.resetPasswordForEmail(email,{redirectTo});
-      if (error) throw error;
-      status("اگر این ایمیل حساب فعالی داشته باشد، لینک بازیابی رمز برای آن ارسال می‌شود. صندوق ورودی و پوشه هرزنامه را بررسی کنید.","success");
-    } catch (error) {
-      status(friendlyError(error),"error");
-    } finally { button.disabled = false; }
+  $("memberSignupForm").addEventListener("submit",async e=>{
+    e.preventDefault();
+    const p=profilePayload("signup");const email=$("signupEmail").value.trim();const password=$("signupPassword").value;
+    const problem=validateProfile(p);if(problem)return status(problem,"error");
+    const button=e.submitter;button.disabled=true;
+    try{
+      const redirectTo=window.location.origin+window.location.pathname+"#member-area";
+      const {data,error}=await supabase.auth.signUp({email,password,options:{emailRedirectTo:redirectTo,data:p}});
+      if(error)throw error;
+      if(data.session){await refreshAccount();if($("memberProfileForm").hidden)closeModal();else status("حساب ساخته شد؛ لطفاً اطلاعات نمایه را تکمیل کنید.","success");}
+      else{show("login");$("loginEmail").value=email;status("ثبت‌نام انجام شد. لینک تأیید را از ایمیل باز کنید؛ سپس با ایمیل و رمز عبور وارد شوید.","success");}
+    }catch(err){status(friendlyError(err),"error");}finally{button.disabled=false;}
   });
-
-  $("memberPasswordForm").addEventListener("submit", async (event) => {
-    event.preventDefault();
-    const password = $("newPassword").value;
-    const button = event.submitter;
-    button.disabled = true;
-    try {
-      const { error } = await supabase.auth.updateUser({password});
-      if (error) throw error;
-      recoveryMode = false;
-      $("newPassword").value = "";
-      await refreshAccount();
-      status("رمز عبور جدید با موفقیت ذخیره شد.","success");
-    } catch (error) {
-      status(friendlyError(error),"error");
-    } finally { button.disabled = false; }
+  $("memberResetForm").addEventListener("submit",async e=>{
+    e.preventDefault();const b=e.submitter;b.disabled=true;
+    try{const redirectTo=window.location.origin+window.location.pathname+"#member-area";const {error}=await supabase.auth.resetPasswordForEmail($("resetEmail").value.trim(),{redirectTo});if(error)throw error;status("اگر این ایمیل حساب فعالی داشته باشد، لینک بازیابی برای آن ارسال می‌شود. صندوق ورودی و هرزنامه را بررسی کنید.","success");}
+    catch(err){status(friendlyError(err),"error");}finally{b.disabled=false;}
   });
-
-  $("memberProfileForm").addEventListener("submit", async (event) => {
-    event.preventDefault();
-    if (!currentUser) return status("ابتدا وارد حساب کاربری شوید.","error");
-    const username = $("profileUsername").value.trim();
-    const full_name = $("profileFullName").value.trim();
-    if (!validUsername(username)) return status("نام کاربری باید ۳ تا ۲۴ کاراکتر انگلیسی، عدد یا زیرخط باشد.","error");
-    const button = event.submitter;
-    button.disabled = true;
-    try {
-      const payload = {id:currentUser.id,username,full_name};
-      const { error } = await supabase.from("profiles").upsert(payload,{onConflict:"id"});
-      if (error) throw error;
-      const { data,error:readError } = await supabase.from("profiles").select("id,username,full_name").eq("id",currentUser.id).single();
-      if (readError) throw readError;
-      renderAccount(currentUser,data);
-      status("اطلاعات حساب ذخیره شد.","success");
-    } catch (error) {
-      status(friendlyError(error),"error");
-    } finally { button.disabled = false; }
+  $("memberPasswordForm").addEventListener("submit",async e=>{
+    e.preventDefault();const b=e.submitter;b.disabled=true;
+    try{const {error}=await supabase.auth.updateUser({password:$("newPassword").value});if(error)throw error;recoveryMode=false;$("newPassword").value="";await refreshAccount();closeModal();status("رمز عبور جدید با موفقیت ذخیره شد.","success");}
+    catch(err){status(friendlyError(err),"error");}finally{b.disabled=false;}
   });
-
-  $("editProfileButton").addEventListener("click", () => {
-    $("profileUsername").value = currentProfile?.username || "";
-    $("profileFullName").value = currentProfile?.full_name || "";
-    $("memberProfileTitle").textContent = "ویرایش اطلاعات حساب";
-    show("profile");
+  $("memberProfileForm").addEventListener("submit",async e=>{
+    e.preventDefault();if(!currentUser)return status("ابتدا وارد حساب کاربری شوید.","error");
+    const p=profilePayload("profile");const problem=validateProfile(p);if(problem)return status(problem,"error");
+    const b=e.submitter;b.disabled=true;
+    try{
+      const {error}=await supabase.from("profiles").upsert({id:currentUser.id,...p},{onConflict:"id"});if(error)throw error;
+      const {data,error:readError}=await supabase.from("profiles").select("id,username,full_name,phone,address,postal_code,national_id,birth_date").eq("id",currentUser.id).single();if(readError)throw readError;
+      renderAccount(currentUser,data);closeModal();status("اطلاعات نمایه با موفقیت ذخیره شد.","success");
+    }catch(err){status(friendlyError(err),"error");}finally{b.disabled=false;}
   });
-  $("changePasswordButton").addEventListener("click", () => {
-    show("reset");
-    $("resetEmail").value = currentUser?.email || "";
-    status("برای تغییر رمز، لینک امن بازیابی به ایمیل شما ارسال می‌شود.","info");
-  });
-  $("signOutButton").addEventListener("click", async () => {
-    try {
-      const { error } = await supabase.auth.signOut();
-      if (error) throw error;
-      currentUser = null; currentProfile = null;
-      show("login");
-      status("از حساب کاربری خارج شدید.","success");
-    } catch (error) { status(friendlyError(error),"error"); }
-  });
-
-  async function init() {
-    if (!window.supabase?.createClient) {
-      show("login");
-      return status("اتصال کتابخانه ورود ناموفق بود. صفحه را تازه‌سازی کنید.","error");
-    }
-    supabase = window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{
-      auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
+  async function init(){
+    if(!window.supabase?.createClient){setHeader(null,null);return status("اتصال کتابخانه ورود ناموفق بود. صفحه را تازه‌سازی کنید.","error");}
+    supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+    supabase.auth.onAuthStateChange((event,session)=>{
+      if(event==="PASSWORD_RECOVERY"){recoveryMode=true;openModal("password");status("لینک بازیابی تأیید شد. رمز عبور جدید را وارد کنید.","info");}
+      else if(event==="SIGNED_OUT"){currentUser=null;currentProfile=null;setHeader(null,null);closeModal();}
+      else if(event==="SIGNED_IN"&&session?.user&&!recoveryMode){setTimeout(()=>refreshAccount().catch(err=>status(friendlyError(err),"error")),0);}
     });
-    supabase.auth.onAuthStateChange((event,session) => {
-      if (event === "PASSWORD_RECOVERY") {
-        recoveryMode = true;
-        show("password");
-        status("لینک بازیابی تأیید شد. رمز عبور جدید خود را وارد کنید.","info");
-      } else if (event === "SIGNED_OUT") {
-        currentUser = null; currentProfile = null;
-        show("login");
-      } else if (event === "SIGNED_IN" && session?.user && !recoveryMode) {
-        setTimeout(() => refreshAccount().catch(error => status(friendlyError(error),"error")),0);
-      }
-    });
-    try {
-      const {data:{session}} = await supabase.auth.getSession();
-      if (session?.user) await refreshAccount();
-      else show("login");
-      if (window.location.hash.includes("error_description")) {
-        status("لینک ایمیل معتبر نیست یا منقضی شده است. دوباره درخواست بازیابی یا تأیید ایمیل بدهید.","error");
-      }
-    } catch (error) {
-      show("login");
-      status(friendlyError(error),"error");
-    }
+    try{
+      const {data:{session}}=await supabase.auth.getSession();
+      if(session?.user){await refreshAccount();if(currentProfile)closeModal();}
+      else{setHeader(null,null);show("login");}
+      if(window.location.hash.includes("error_description")){openModal("login");status("لینک ایمیل معتبر نیست یا منقضی شده است. دوباره درخواست تأیید یا بازیابی بدهید.","error");}
+    }catch(err){setHeader(null,null);show("login");status(friendlyError(err),"error");}
   }
   init();
 })();

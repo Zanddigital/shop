@@ -16,7 +16,10 @@
   <header class="site-header">
     <div class="brand"><div class="brand-mark">ZD</div><div><div class="brand-fa">زند دیجیتال</div><div class="brand-en">ZANDDIGITAL</div></div></div>
     <form class="search" id="searchForm"><input id="searchInput" type="search" placeholder="جستجوی محصول، برند یا دسته‌بندی..." aria-label="جستجو"><button type="submit" aria-label="جستجو">⌕</button></form>
-    <div class="header-actions"><a href="#member-area" class="member-link">ورود / عضویت</a><a href="#contact" class="contact-link">تماس با ما</a><a href="#categories" class="category-shortcut">دسته‌بندی‌ها</a></div>
+    <div class="header-actions"><div class="member-header-wrap">
+      <button type="button" class="member-link" id="headerMemberButton"><span class="member-header-icon" id="headerMemberIcon">♙</span><span id="headerMemberLabel">ورود / عضویت</span></button>
+      <div class="member-menu" id="memberHeaderMenu" hidden><button type="button" id="headerEditProfile">تغییرات نمایه</button><button type="button" id="headerSignOut">خروج از حساب</button></div>
+    </div><a href="#contact" class="contact-link">تماس با ما</a><a href="#categories" class="category-shortcut">دسته‌بندی‌ها</a></div>
   </header>
   <nav class="main-nav" id="categories"><button class="mobile-menu" id="mobileMenu">☰ دسته‌بندی محصولات</button><div class="nav-inner" id="navInner">
     <div class="nav-item"><button class="nav-trigger">موبایل <span>⌄</span></button><div class="dropdown" id="mobileMenuList"></div></div>
@@ -36,61 +39,77 @@
     <section class="section" id="ps-host"><div class="host-strip"><div><span class="eyebrow">ZAND DIGITAL HOST</span><h2>هاست اختصاصی پلی‌استیشن ۴</h2><p>دسترسی سریع به ابزارها، آموزش‌ها و نسخه‌های پشتیبانی‌شده.</p></div><a href="https://zanddigital.github.io/" target="_blank" rel="noopener noreferrer" class="outline-button" id="hostButton">ورود به هاست <b>←</b></a></div></section>
     <section class="section about-section"><div class="about-symbol">ZD</div><div><span class="eyebrow">درباره ما</span><h2>زند دیجیتال؛ همراه شما از سال ۱۳۹۸</h2><p>داستان ما از علاقه به دنیای فناوری و تجربه‌ای آغاز شد که از سال ۱۳۹۲ در مسیر فعالیت حرفه‌ای و ارائه خدمات مرتبط با موبایل و دنیای دیجیتال به دست آمده است. فروشگاه زند دیجیتال در سال ۱۳۹۸ با هدف فراهم‌کردن تجربه‌ای مطمئن‌تر و دسترسی آسان‌تر به محصولات و خدمات حوزه موبایل، گیمینگ و لوازم دیجیتال تأسیس شد.</p><p>امروز تلاش می‌کنیم با تکیه بر تجربه، انتخاب دقیق محصولات و احترام به اعتماد مشتریان، همراهی قابل‌اعتماد برای علاقه‌مندان تکنولوژی و بازی باشیم.</p></div></section>
 
-    <section class="section member-section" id="member-area">
-      <div class="section-heading"><div><span class="eyebrow">ZANDDIGITAL MEMBERS</span><h2>حساب کاربری اعضا</h2></div><span class="section-note">ثبت‌نام آزاد با ایمیل</span></div>
-      <div class="member-shell">
-        <div class="member-intro"><div class="member-logo">ZD</div><h3>به خانواده زند دیجیتال بپیوندید</h3><p>برای ساخت حساب، پیگیری اطلاعات کاربری و استفاده از امکانات اعضا وارد شوید یا ثبت‌نام کنید.</p><ul><li>ثبت‌نام آزاد و رایگان</li><li>ورود امن با ایمیل و رمز عبور</li><li>بدون نیاز به عکس پروفایل</li></ul></div>
-        <div class="member-main">
-          <div class="member-status" id="memberStatus" role="status" aria-live="polite"></div>
-          <div class="member-actions" id="memberActions">
-            <button type="button" class="member-action" data-member-view="reset">رمز عبور را فراموش کردم</button>
-            <button type="button" class="member-action" data-member-view="username-help">نام کاربری را فراموش کردم</button>
-            <button type="button" class="member-action" data-member-view="signup">ایجاد حساب کاربری</button>
-          </div>
-          <form class="member-form" id="memberLoginForm">
-            <h3>ورود به حساب</h3>
-            <label>ایمیل<input type="email" id="loginEmail" autocomplete="email" required placeholder="example@email.com"></label>
-            <label>رمز عبور<input type="password" id="loginPassword" autocomplete="current-password" required minlength="8" placeholder="حداقل ۸ کاراکتر"></label>
-            <button class="member-submit" type="submit">ورود به حساب</button>
-          </form>
-          <form class="member-form" id="memberSignupForm" hidden>
-            <h3>ایجاد حساب کاربری</h3>
-            <label>نام و نام خانوادگی<input type="text" id="signupFullName" autocomplete="name" maxlength="80" required placeholder="نام شما"></label>
-            <label>نام کاربری اختصاصی<input type="text" id="signupUsername" autocomplete="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]{3,24}" required placeholder="مثلاً Moein_01"><small>۳ تا ۲۴ کاراکتر انگلیسی، عدد یا زیرخط</small></label>
-            <label>ایمیل<input type="email" id="signupEmail" autocomplete="email" required placeholder="example@email.com"></label>
-            <label>رمز عبور<input type="password" id="signupPassword" autocomplete="new-password" minlength="8" required placeholder="حداقل ۸ کاراکتر"></label>
-            <button class="member-submit" type="submit">ثبت‌نام و ایجاد حساب</button>
-            <button class="member-back" type="button" data-member-view="login">بازگشت به ورود</button>
-          </form>
-          <form class="member-form" id="memberResetForm" hidden>
-            <h3>بازیابی رمز عبور</h3><p class="member-help">لینک تغییر رمز به ایمیل ثبت‌شده شما ارسال می‌شود.</p>
-            <label>ایمیل<input type="email" id="resetEmail" autocomplete="email" required placeholder="example@email.com"></label>
-            <button class="member-submit" type="submit">ارسال لینک بازیابی</button>
-            <button class="member-back" type="button" data-member-view="login">بازگشت به ورود</button>
-          </form>
-          <div class="member-form" id="memberUsernameHelp" hidden>
-            <h3>بازیابی نام کاربری</h3><p class="member-help">برای ورود، نام کاربری لازم نیست؛ با ایمیل و رمز عبور وارد حساب شوید تا نام کاربری اختصاصی‌تان در پنل حساب نمایش داده شود. اگر رمز را هم فراموش کرده‌اید، ابتدا گزینه «رمز عبور را فراموش کردم» را انتخاب کنید.</p>
-            <button class="member-submit" type="button" data-member-view="login">ورود با ایمیل</button>
-          </div>
-          <form class="member-form" id="memberPasswordForm" hidden>
-            <h3>انتخاب رمز عبور جدید</h3>
-            <label>رمز عبور جدید<input type="password" id="newPassword" autocomplete="new-password" minlength="8" required placeholder="حداقل ۸ کاراکتر"></label>
-            <button class="member-submit" type="submit">ذخیره رمز جدید</button>
-          </form>
-          <form class="member-form" id="memberProfileForm" hidden>
-            <h3 id="memberProfileTitle">تکمیل اطلاعات حساب</h3>
-            <label>نام و نام خانوادگی<input type="text" id="profileFullName" maxlength="80" required></label>
-            <label>نام کاربری اختصاصی<input type="text" id="profileUsername" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]{3,24}" required><small>۳ تا ۲۴ کاراکتر انگلیسی، عدد یا زیرخط</small></label>
-            <button class="member-submit" type="submit">ذخیره اطلاعات</button>
-          </form>
-          <div class="member-form member-account" id="memberAccount" hidden>
-            <h3>حساب کاربری شما</h3>
-            <div class="account-row"><span>نام</span><strong id="accountFullName"></strong></div>
-            <div class="account-row"><span>نام کاربری</span><strong id="accountUsername"></strong></div>
-            <div class="account-row"><span>ایمیل</span><strong id="accountEmail"></strong></div>
-            <button class="member-secondary" type="button" id="editProfileButton">ویرایش اطلاعات</button>
-            <button class="member-secondary" type="button" id="changePasswordButton">تغییر رمز عبور</button>
-            <button class="member-back" type="button" id="signOutButton">خروج از حساب</button>
+    <section class="section member-section" id="member-area" hidden aria-modal="true" role="dialog" aria-labelledby="memberModalTitle">
+      <div class="member-modal-card">
+        <div class="member-modal-top"><div><span class="eyebrow">ZANDDIGITAL MEMBERS</span><h2 id="memberModalTitle">حساب کاربری اعضا</h2></div><button type="button" class="member-close" id="closeMemberModal" aria-label="بستن">×</button></div>
+        <div class="member-shell">
+          <div class="member-intro"><div class="member-logo">ZD</div><h3>به خانواده زند دیجیتال بپیوندید</h3><p>برای ساخت حساب، پیگیری اطلاعات کاربری و استفاده از امکانات اعضا وارد شوید یا ثبت‌نام کنید.</p><ul><li>ثبت‌نام آزاد و رایگان</li><li>ورود امن با ایمیل و رمز عبور</li><li>بدون نیاز به عکس پروفایل</li></ul></div>
+          <div class="member-main">
+            <div class="member-status" id="memberStatus" role="status" aria-live="polite"></div>
+            <div class="member-actions" id="memberActions">
+              <button type="button" class="member-action" data-member-view="reset">رمز عبور را فراموش کردم</button>
+              <button type="button" class="member-action" data-member-view="username-help">نام کاربری را فراموش کردم</button>
+              <button type="button" class="member-action" data-member-view="signup">ایجاد حساب کاربری</button>
+            </div>
+            <form class="member-form" id="memberLoginForm">
+              <h3>ورود به حساب</h3>
+              <label>ایمیل<input type="email" id="loginEmail" autocomplete="email" required placeholder="example@email.com"></label>
+              <label>رمز عبور<input type="password" id="loginPassword" autocomplete="current-password" required minlength="8" placeholder="حداقل ۸ کاراکتر"></label>
+              <button class="member-submit" type="submit">ورود به حساب</button>
+            </form>
+            <form class="member-form" id="memberSignupForm" hidden>
+              <h3>ایجاد حساب کاربری</h3>
+              <div class="member-fields-grid">
+                <label>نام و نام خانوادگی<input type="text" id="signupFullName" autocomplete="name" maxlength="80" required placeholder="نام شما"></label>
+                <label>نام کاربری اختصاصی<input type="text" id="signupUsername" autocomplete="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]{3,24}" required placeholder="مثلاً Moein_01"><small>۳ تا ۲۴ کاراکتر انگلیسی، عدد یا زیرخط</small></label>
+                <label>ایمیل<input type="email" id="signupEmail" autocomplete="email" required placeholder="example@email.com"></label>
+                <label>شماره تماس<input type="tel" id="signupPhone" autocomplete="tel" placeholder="09xxxxxxxxx"></label>
+                <label class="field-wide">نشانی<input type="text" id="signupAddress" autocomplete="street-address" maxlength="300" placeholder="نشانی کامل"></label>
+                <label>کد پستی<input type="text" id="signupPostalCode" inputmode="numeric" autocomplete="postal-code" maxlength="10" placeholder="۱۰ رقم"></label>
+                <label>کد ملی<input type="text" id="signupNationalId" inputmode="numeric" maxlength="10" placeholder="۱۰ رقم"></label>
+                <label>تاریخ تولد<input type="date" id="signupBirthDate" autocomplete="bday"></label>
+                <label>رمز عبور<input type="password" id="signupPassword" autocomplete="new-password" minlength="8" required placeholder="حداقل ۸ کاراکتر"></label>
+              </div>
+              <p class="member-privacy-note">اطلاعات هویتی و نشانی فعلاً اختیاری هستند؛ این اطلاعات فقط در حساب خودتان نمایش داده می‌شوند.</p>
+              <button class="member-submit" type="submit">ثبت‌نام و ایجاد حساب</button>
+              <button class="member-back" type="button" data-member-view="login">بازگشت به ورود</button>
+            </form>
+            <form class="member-form" id="memberResetForm" hidden>
+              <h3>بازیابی رمز عبور</h3><p class="member-help">لینک تغییر رمز به ایمیل ثبت‌شده شما ارسال می‌شود.</p>
+              <label>ایمیل<input type="email" id="resetEmail" autocomplete="email" required placeholder="example@email.com"></label>
+              <button class="member-submit" type="submit">ارسال لینک بازیابی</button>
+              <button class="member-back" type="button" data-member-view="login">بازگشت به ورود</button>
+            </form>
+            <div class="member-form" id="memberUsernameHelp" hidden>
+              <h3>بازیابی نام کاربری</h3><p class="member-help">برای ورود، نام کاربری لازم نیست؛ با ایمیل و رمز عبور وارد حساب شوید تا نام کاربری اختصاصی‌تان در پنل حساب نمایش داده شود. اگر رمز را هم فراموش کرده‌اید، ابتدا گزینه «رمز عبور را فراموش کردم» را انتخاب کنید.</p>
+              <button class="member-submit" type="button" data-member-view="login">ورود با ایمیل</button>
+            </div>
+            <form class="member-form" id="memberPasswordForm" hidden>
+              <h3>انتخاب رمز عبور جدید</h3>
+              <label>رمز عبور جدید<input type="password" id="newPassword" autocomplete="new-password" minlength="8" required placeholder="حداقل ۸ کاراکتر"></label>
+              <button class="member-submit" type="submit">ذخیره رمز جدید</button>
+            </form>
+            <form class="member-form" id="memberProfileForm" hidden>
+              <h3 id="memberProfileTitle">تکمیل اطلاعات حساب</h3>
+              <div class="member-fields-grid">
+                <label>نام و نام خانوادگی<input type="text" id="profileFullName" maxlength="80" required></label>
+                <label>نام کاربری اختصاصی<input type="text" id="profileUsername" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]{3,24}" required><small>۳ تا ۲۴ کاراکتر انگلیسی، عدد یا زیرخط</small></label>
+                <label>شماره تماس<input type="tel" id="profilePhone" autocomplete="tel" placeholder="09xxxxxxxxx"></label>
+                <label class="field-wide">نشانی<input type="text" id="profileAddress" autocomplete="street-address" maxlength="300" placeholder="نشانی کامل"></label>
+                <label>کد پستی<input type="text" id="profilePostalCode" inputmode="numeric" autocomplete="postal-code" maxlength="10" placeholder="۱۰ رقم"></label>
+                <label>کد ملی<input type="text" id="profileNationalId" inputmode="numeric" maxlength="10" placeholder="۱۰ رقم"></label>
+                <label>تاریخ تولد<input type="date" id="profileBirthDate" autocomplete="bday"></label>
+              </div>
+              <p class="member-privacy-note">این اطلاعات اختیاری هستند و فقط برای تکمیل نمایه و آماده‌سازی امکانات آینده ذخیره می‌شوند.</p>
+              <button class="member-submit" type="submit">ذخیره اطلاعات</button>
+            </form>
+            <div class="member-form member-account" id="memberAccount" hidden>
+              <h3>حساب کاربری شما</h3>
+              <div class="account-row"><span>نام</span><strong id="accountFullName"></strong></div>
+              <div class="account-row"><span>نام کاربری</span><strong id="accountUsername"></strong></div>
+              <div class="account-row"><span>ایمیل</span><strong id="accountEmail"></strong></div>
+              <p class="member-help">برای ویرایش اطلاعات، از آیکون حساب کاربری بالای سایت استفاده کنید.</p>
+            </div>
           </div>
         </div>
       </div>
