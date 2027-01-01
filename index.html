@@ -113,12 +113,13 @@
               <p class="member-privacy-note">این اطلاعات اختیاری هستند و فقط برای تکمیل نمایه و آماده‌سازی امکانات آینده ذخیره می‌شوند.</p>
               <button class="member-submit" type="submit">ذخیره اطلاعات</button>
             </form>
+            <form class="member-form payment-submission-form" id="paymentSubmissionForm" hidden><h3>پیش پرداخت / پرداخت</h3><p class="member-help">پس از کارت‌به‌کارت، اطلاعات زیر را تکمیل و تصویر رسید را بارگذاری کنید. اطلاعات فقط برای حساب شما و مدیریت فروشگاه قابل دسترسی است.</p><label>شماره کارت واریز کننده<input type="text" id="payerCardNumber" inputmode="numeric" maxlength="19" required placeholder="شماره کارت مبدأ"></label><label>نام واریز کننده<input type="text" id="payerName" maxlength="100" required placeholder="نام صاحب کارت"></label><label>تاریخ واریزی<input type="date" id="transferDate" required></label><label>واریزی به نام<input type="text" id="recipientName" value="معین زندسلیمی" required></label><label>بانک مقصد<input type="text" id="destinationBank" value="بلو بانک" required></label><label>عکس فیش ارسالی<input type="file" id="receiptImage" accept="image/jpeg,image/png,image/webp" required><small>حداکثر حجم ۵ مگابایت؛ فرمت JPG، PNG یا WEBP</small></label><div id="receiptPreview" class="receipt-preview" hidden></div><button class="member-submit" type="submit">ارسال مشخصات و فیش واریزی</button><button class="member-back" type="button" id="backToMemberAccount">بازگشت به حساب کاربری</button><div class="payment-history" id="paymentHistory"><h4>سوابق پیش پرداخت / پرداخت</h4><p>در حال بارگذاری...</p></div></form>
             <div class="member-form member-account" id="memberAccount" hidden>
               <h3>حساب کاربری شما</h3>
               <div class="account-row"><span>نام</span><strong id="accountFullName"></strong></div>
               <div class="account-row"><span>نام کاربری</span><strong id="accountUsername"></strong></div>
               <div class="account-row"><span>ایمیل</span><strong id="accountEmail"></strong></div>
-              <p class="member-help">برای ویرایش اطلاعات، از آیکون حساب کاربری بالای سایت استفاده کنید.</p>
+              <p class="member-help">برای ویرایش اطلاعات، از آیکون حساب کاربری بالای سایت استفاده کنید.</p><button type="button" class="member-submit" id="openPaymentSubmissions">پیش پرداخت / پرداخت</button>
             </div>
           </div>
         </div>
@@ -126,7 +127,8 @@
     </section>
   </main>
 
-    <section class="cart-modal" id="cartModal" hidden role="dialog" aria-modal="true" aria-labelledby="cartTitle"><div class="cart-panel"><div class="cart-panel-head"><div><span class="eyebrow">ZANDDIGITAL CART</span><h2 id="cartTitle">سبد خرید شما</h2></div><button type="button" class="cart-close" id="cartClose" aria-label="بستن">×</button></div><div id="cartItems" class="cart-items"><p class="cart-empty">سبد خرید شما خالی است.</p></div><div class="cart-panel-foot"><span>ثبت سفارش و پرداخت آنلاین در مرحله بعد فعال می‌شود.</span></div></div></section>
+    <section class="cart-modal" id="cartModal" hidden role="dialog" aria-modal="true" aria-labelledby="cartTitle"><div class="cart-panel"><div class="cart-panel-head"><div><span class="eyebrow">ZANDDIGITAL CART</span><h2 id="cartTitle">سبد خرید شما</h2></div><button type="button" class="cart-close" id="cartClose" aria-label="بستن">×</button></div><div id="cartItems" class="cart-items"><p class="cart-empty">سبد خرید شما خالی است.</p></div><div class="cart-panel-foot"><button type="button" class="cart-checkout-button" id="cartCheckoutButton">ادامه و انتخاب روش پرداخت</button></div></div></section>
+    <section class="payment-modal" id="paymentModal" hidden role="dialog" aria-modal="true" aria-labelledby="paymentTitle"><div class="payment-panel"><div class="cart-panel-head"><div><span class="eyebrow">PAYMENT METHODS</span><h2 id="paymentTitle">انتخاب روش پرداخت</h2></div><button type="button" class="cart-close" id="paymentClose" aria-label="بستن">×</button></div><div class="payment-methods"><button type="button" class="payment-method zarinpal-method" disabled><span class="zarinpal-logo">Z</span><span><strong>زرین‌پال</strong><small>در حال حاضر غیرفعال</small></span><b>غیرفعال</b></button><button type="button" class="payment-method transfer-method" id="openTransferDetails"><span class="transfer-icon">⇄</span><span><strong>کارت به کارت</strong><small>واریز مستقیم به حساب بلو بانک</small></span><b>انتخاب ←</b></button></div><div class="transfer-details" id="transferDetails" hidden><h3>مشخصات واریز بلو بانک</h3><div class="bank-detail"><span>شماره شبا</span><strong dir="ltr">IR880560611828005846968201</strong><button type="button" data-copy-payment="IR880560611828005846968201">کپی</button></div><div class="bank-detail"><span>شماره کارت</span><strong dir="ltr">6219861984170356</strong><button type="button" data-copy-payment="6219861984170356">کپی</button></div><div class="bank-detail"><span>به نام</span><strong>معین زندسلیمی</strong></div><div class="payment-warning">بعد از واریز کردن عکس واریزی رو در بخش پیش پرداخت ها آپلود بکنید و مشخصات واریزی رو پر بکنید.</div><button type="button" class="transfer-continue" id="goToPaymentSubmission">ثبت اطلاعات واریزی در پروفایل</button></div></div></section>
   <footer id="contact"><div class="footer-main">
     <div class="footer-brand"><div class="brand-mark">ZD</div><div><strong>زند دیجیتال</strong><small>ZANDDIGITAL</small></div></div>
     <div class="footer-about">از سال ۱۳۹۲ در مسیر دنیای دیجیتال؛ تأسیس فروشگاه زند دیجیتال در سال ۱۳۹۸.</div>
@@ -136,5 +138,6 @@
   </div><div class="footer-bottom"><span>© تمامی حقوق برای ZANDDIGITAL محفوظ است.</span><span>طراحی‌شده برای تجربه‌ای ساده و سریع</span></div></footer>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" crossorigin="anonymous"></script>
   <script src="script.js"></script>\n  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.90.1"></script>\n  <script src="members.js"></script>
+  <script src="payment-ui.js"></script>
   <script src="feature-carousel.js"></script>
 </body></html>
