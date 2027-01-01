@@ -7,3 +7,23 @@
 .browse-state strong{font-size:13px;color:#1b3558}
 .browse-state span{font-size:11px;color:#66758a;line-height:1.9}
 .browse-state small{font-size:10px;color:#8a94a4;line-height:1.8}
+
+/* Visual platform cards in the game archive */
+.game-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.game-platform-card{min-width:0;border:1px solid var(--line);border-radius:13px;background:#fff;padding:9px;text-align:right;font:inherit;cursor:pointer;transition:.2s;color:var(--ink)}
+.game-platform-card:hover,.game-platform-card.active{border-color:#83baff;box-shadow:0 9px 22px #1479ed18;transform:translateY(-2px)}
+.platform-art{height:105px;border-radius:9px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;color:#fff;background:linear-gradient(135deg,#182a46,#0b1423)}
+.platform-art:before,.platform-art:after{content:"";position:absolute;border:1px solid #ffffff25;border-radius:50%;width:115px;height:115px;transform:rotate(-25deg)}
+.platform-art:after{width:75px;height:75px}
+.platform-art b{font-size:24px;letter-spacing:1px;z-index:1;text-shadow:0 4px 12px #0008}
+.platform-art i{position:absolute;width:55px;height:5px;border-radius:9px;background:#73b7ff;bottom:15px;opacity:.8}
+.platform-art.ps2{background:linear-gradient(135deg,#242b38,#596476)}
+.platform-art.ps4{background:linear-gradient(135deg,#10264a,#1479ed)}
+.platform-art.ps5{background:linear-gradient(135deg,#15283b,#6685a8)}
+.platform-art.xbox{background:linear-gradient(135deg,#102d20,#19834b)}
+.platform-art.pc{background:linear-gradient(135deg,#202a3c,#53657e)}
+.platform-art.mobile{background:linear-gradient(135deg,#352044,#8054a8)}
+.game-platform-card strong{display:block;font-size:11px;margin:9px 3px 2px}
+.game-platform-card small{display:block;font-size:9px;color:var(--muted);margin:0 3px 4px}
+@media(max-width:900px){.game-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.game-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.platform-art{height:90px}.game-platform-card{padding:7px}.game-platform-card strong{font-size:10px}}
