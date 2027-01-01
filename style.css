@@ -56,3 +56,39 @@
 .game-item dd{margin:0;color:#354155;font-weight:700}
 @media(max-width:900px){.game-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.game-list-grid{grid-template-columns:1fr}}
 @media(max-width:600px){.game-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.platform-photo{height:135px}.game-platform-card strong{font-size:12px}.game-platform-card small{font-size:10px}.game-results{padding:12px}.game-results-head{align-items:flex-start;flex-direction:column}.game-results-head h3{font-size:18px}.game-item{grid-template-columns:100px 1fr;padding:9px;gap:10px}.game-item>img{width:100px;height:140px}.game-item h4{font-size:12px}.game-item dl div{font-size:9px}}
+
+/* ZANDDIGITAL member account */
+.member-link{padding:12px 15px;border-radius:10px;background:#1479ed;color:#fff;font-size:12px;font-weight:800;white-space:nowrap}
+.member-section{scroll-margin-top:24px}
+.member-shell{display:grid;grid-template-columns:.85fr 1.15fr;overflow:hidden;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 12px 35px #15243b0b}
+.member-intro{padding:30px;background:linear-gradient(145deg,#101827,#173b68);color:#fff}
+.member-logo{width:60px;height:60px;border-radius:17px;background:linear-gradient(145deg,#2589ff,#0b2a52);display:grid;place-items:center;font-size:25px;font-weight:900;box-shadow:0 10px 24px #0004}
+.member-intro h3{font-size:21px;margin:20px 0 8px}
+.member-intro p,.member-intro li{font-size:12px;line-height:2;color:#c5d2e4}
+.member-intro ul{padding-right:18px;margin-top:18px}
+.member-main{padding:25px;min-width:0}
+.member-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:20px}
+.member-action{border:1px solid #dfe7f1;border-radius:9px;background:#f7faff;color:#24527f;padding:11px 8px;font:inherit;font-size:10px;font-weight:700;cursor:pointer;min-height:48px}
+.member-action:hover{border-color:#86baff;background:#eef6ff}
+.member-form h3{font-size:17px;margin:0 0 16px}
+.member-form label{display:block;font-size:11px;font-weight:700;color:#455166;margin:12px 0}
+.member-form input{display:block;width:100%;height:43px;border:1px solid #dce2eb;border-radius:9px;padding:0 12px;margin-top:6px;font:inherit;font-size:12px;outline:none;direction:ltr;text-align:left;background:#fff}
+.member-form input:focus{border-color:#4b9bfa;box-shadow:0 0 0 3px #1479ed16}
+.member-form label small{display:block;font-size:9px;color:#8b95a5;margin-top:5px;font-weight:400}
+.member-submit,.member-secondary,.member-back{width:100%;min-height:43px;border:0;border-radius:9px;padding:10px 14px;font:inherit;font-size:12px;font-weight:800;cursor:pointer;margin-top:8px}
+.member-submit{background:#1479ed;color:#fff}
+.member-submit:hover{background:#0d65cc}
+.member-secondary{background:#eef5ff;color:#1b5b9c}
+.member-back{background:#f2f4f7;color:#526074}
+.member-help{font-size:12px;line-height:2.1;color:#667386}
+.member-status{display:none;margin-bottom:15px;padding:11px 13px;border-radius:9px;font-size:11px;line-height:1.9}
+.member-status.show{display:block}
+.member-status.success{background:#eaf8f0;color:#176b3b;border:1px solid #c8ecd6}
+.member-status.error{background:#fff0f0;color:#9d2929;border:1px solid #f3d0d0}
+.member-status.info{background:#eef5ff;color:#24527f;border:1px solid #d6e7ff}
+.member-account{border:1px solid #e5eaf1;border-radius:12px;padding:17px}
+.account-row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #edf0f4;padding:10px 0;font-size:11px}
+.account-row span{color:#7b8798}
+.account-row strong{direction:ltr;text-align:left;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media(max-width:700px){.member-link{padding:10px 11px}.member-shell{grid-template-columns:1fr}.member-intro{padding:22px}.member-intro h3{margin-top:12px}.member-intro ul{display:grid;grid-template-columns:1fr 1fr;gap:0}.member-main{padding:18px}.member-actions{grid-template-columns:1fr}.member-action{min-height:40px}}
