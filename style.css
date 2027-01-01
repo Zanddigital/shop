@@ -262,3 +262,13 @@ body.member-modal-open{overflow:hidden}
 /* Used-condition label for pre-owned products */
 .product-condition-badge{display:inline-flex;align-items:center;width:max-content;margin:7px 0 2px;padding:6px 12px;border:1px solid #e8b65b;border-radius:8px;background:#fff7e7;color:#9a5b08;font-size:11px;font-weight:900}
 .product-condition-badge-small{margin:5px 0 2px;padding:4px 8px;font-size:9px}
+
+
+/* Rich tiles for the top navigation category branches */
+.dropdown-category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:7px 2px}
+.dropdown-category-tile{min-width:0;min-height:62px;display:grid;grid-template-columns:28px minmax(0,1fr) 16px;align-items:center;gap:6px;padding:8px;border:1px solid #e1e9f4;border-radius:10px;background:linear-gradient(145deg,#fff,#f3f8ff);color:#263b58;text-align:right;font:inherit;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s}
+.dropdown-category-tile:hover{transform:translateY(-2px);border-color:#8bbcff;box-shadow:0 7px 16px #1479ed18;background:#f7fbff}
+.dropdown-category-tile span{width:28px;height:28px;display:grid;place-items:center;border-radius:8px;background:#e8f2ff;color:#1479ed;font-size:15px}
+.dropdown-category-tile strong{font-size:10px;line-height:1.6;overflow-wrap:anywhere}
+.dropdown-category-tile b{width:16px;height:16px;display:grid;place-items:center;border-radius:50%;background:#edf5ff;color:#1479ed;font-size:10px}
+@media(max-width:600px){.dropdown-category-grid{gap:6px;padding:6px 2px}.dropdown-category-tile{min-height:57px;padding:7px 6px;grid-template-columns:25px minmax(0,1fr) 13px;gap:5px}.dropdown-category-tile span{width:25px;height:25px;font-size:13px}.dropdown-category-tile strong{font-size:9px}.dropdown-category-tile b{width:13px;height:13px;font-size:8px}}
