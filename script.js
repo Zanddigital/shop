@@ -52,7 +52,8 @@ tabs.innerHTML=platforms.map(p=>`<button class="game-platform-card" type="button
 /* دریافت تصاویر اختصاصی پلتفرم‌ها از فایل ZIP */
 const platformImagesReady=(async()=>{
   try{
-    const response=await fetch("./ZANDDIGITAL_Platform_Images_v2.zip");
+    let response=await fetch("./ZANDDIGITAL_Platform_Images_v2.zip");
+    if(!response.ok)response=await fetch("./ZANDDIGITAL_Platform_Images.zip");
     if(!response.ok)throw new Error("platform images ZIP not found");
     const archive=await JSZip.loadAsync(await response.arrayBuffer());
     for(const id of ["ps5","xbox","mobile","pc"]){
