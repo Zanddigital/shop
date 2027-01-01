@@ -258,3 +258,7 @@ body.member-modal-open{overflow:hidden}
 .checkout-login-warning button{flex:none;border:0;border-radius:8px;background:#d93643;color:#fff;padding:9px 13px;font:inherit;font-size:11px;font-weight:800;cursor:pointer}
 
 .cart-expiry-note{margin:8px 0 0;padding:9px 10px;border:1px solid #dce8f8;border-radius:8px;background:#f4f8ff;color:#405675;font-size:10px;line-height:2;font-weight:600}.cart-reservation-status{display:block;margin-top:7px;color:#14764a;font-size:10px;font-weight:800}.recent-add-button:disabled,.add-cart-button:disabled{opacity:.45;cursor:not-allowed}
+
+/* Used-condition label for pre-owned products */
+.product-condition-badge{display:inline-flex;align-items:center;width:max-content;margin:7px 0 2px;padding:6px 12px;border:1px solid #e8b65b;border-radius:8px;background:#fff7e7;color:#9a5b08;font-size:11px;font-weight:900}
+.product-condition-badge-small{margin:5px 0 2px;padding:4px 8px;font-size:9px}
