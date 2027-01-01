@@ -179,10 +179,11 @@
       if(row.payer_card_number.length!==16)throw new Error("شماره کارت واریز کننده باید ۱۶ رقم باشد.");
       const {error:insertError}=await supabase.from("payment_submissions").insert(row);if(insertError)throw insertError;
       const {error:reservationError}=await supabase.rpc("mark_my_cart_payment_submitted");
-      if(reservationError){console.warn("Reservation status update failed:",reservationError);status("فیش ثبت شد؛ اما وضعیت رزرو سبد نیازمند بررسی فروشگاه است.","info");}
+      const reservationWarning=!!reservationError;
+      if(reservationError)console.warn("Reservation status update failed:",reservationError);
       else window.dispatchEvent(new CustomEvent("zand:cart-updated"));
       $("paymentSubmissionForm").reset();$("recipientName").value="معین زندسلیمی";$("destinationBank").value="بلو بانک";$("receiptPreview").hidden=true;
-      status("اطلاعات و تصویر فیش با موفقیت ثبت شد.","success");await loadPaymentHistory();
+      status(reservationWarning?"فیش ثبت شد؛ اما وضعیت رزرو سبد نیازمند بررسی فروشگاه است.":"اطلاعات و تصویر فیش با موفقیت ثبت شد.","success");await loadPaymentHistory();
     }catch(err){status(friendlyError(err),"error");}finally{b.disabled=false;}
   });
 
