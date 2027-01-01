@@ -2,7 +2,16 @@
 const paymentModal=document.getElementById("paymentModal");
 const transferModal=document.getElementById("transferDetails");
 const openPaymentMethods=()=>{transferModal.hidden=true;paymentModal.hidden=false;};
-document.getElementById("cartCheckoutButton").addEventListener("click",openPaymentMethods);
+const checkoutWarning=document.getElementById("checkoutLoginWarning");
+document.getElementById("cartCheckoutButton").addEventListener("click",async()=>{
+  const signedIn=await window.zandCheckAuth?.();
+  if(!signedIn){checkoutWarning.hidden=false;return;}
+  checkoutWarning.hidden=true;openPaymentMethods();
+});
+document.getElementById("checkoutLoginButton").addEventListener("click",()=>{
+  document.getElementById("cartModal").hidden=true;
+  window.dispatchEvent(new CustomEvent("zand:request-login",{detail:{message:"لطفاً برای ادامه خرید وارد حساب کاربری شوید یا ثبت‌نام کنید."}}));
+});
 document.getElementById("paymentClose").addEventListener("click",()=>{paymentModal.hidden=true;});
 document.getElementById("openTransferDetails").addEventListener("click",()=>{paymentModal.hidden=true;transferModal.hidden=false;});
 document.getElementById("transferClose").addEventListener("click",()=>{transferModal.hidden=true;});
