@@ -9,7 +9,7 @@ const icons={"موبایل":"▣","گیمینگ":"⌘","صوتی و تصویری
 const categoryCards=document.getElementById("categoryCards");
 const browseState=document.getElementById("browseState");
 const searchInput=document.getElementById("searchInput");
-function renderTree(obj){return Object.entries(obj).map(function(entry){const key=entry[0],val=entry[1];if(Array.isArray(val))return "<details><summary>"+key+"</summary>"+val.map(x=>"<button type=\"button\" data-category=\""+x+"\">"+x+"</button>").join("")+"</details>";if(typeof val==="object")return "<details><summary>"+key+"</summary>"+renderTree(val)+"</details>";return "<button type=\"button\" data-category=\""+key+"\">"+key+"</button>";}).join("");}
+function renderTree(obj){if(Array.isArray(obj))return obj.map(x=>"<button type=\"button\" data-category=\""+x+"\">"+x+"</button>").join("");return Object.entries(obj).map(function(entry){const key=entry[0],val=entry[1];if(Array.isArray(val))return "<details><summary>"+key+"</summary>"+renderTree(val)+"</details>";if(val&&typeof val==="object")return "<details><summary>"+key+"</summary>"+renderTree(val)+"</details>";return "<button type=\"button\" data-category=\""+key+"\">"+key+"</button>";}).join("");}
 document.getElementById("mobileMenuList").innerHTML=renderTree(catalog["موبایل"]);
 document.getElementById("gamingMenuList").innerHTML=renderTree(catalog["گیمینگ"]);
 document.getElementById("avMenuList").innerHTML=renderTree(catalog["صوتی و تصویری"]);
