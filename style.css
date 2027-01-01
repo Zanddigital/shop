@@ -272,3 +272,14 @@ body.member-modal-open{overflow:hidden}
 .dropdown-category-tile strong{font-size:10px;line-height:1.6;overflow-wrap:anywhere}
 .dropdown-category-tile b{width:16px;height:16px;display:grid;place-items:center;border-radius:50%;background:#edf5ff;color:#1479ed;font-size:10px}
 @media(max-width:600px){.dropdown-category-grid{gap:6px;padding:6px 2px}.dropdown-category-tile{min-height:57px;padding:7px 6px;grid-template-columns:25px minmax(0,1fr) 13px;gap:5px}.dropdown-category-tile span{width:25px;height:25px;font-size:13px}.dropdown-category-tile strong{font-size:9px}.dropdown-category-tile b{width:13px;height:13px;font-size:8px}}
+
+/* ZANDDIGITAL top promotional carousel slides */
+.feature-promo-slide{position:relative;isolation:isolate;background:#07152d}
+.feature-promo-slide:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,10,26,.05) 0%,rgba(3,10,26,.12) 38%,rgba(3,10,26,.86) 100%);pointer-events:none}
+.feature-promo-slide img{filter:saturate(1.12) contrast(1.04)}
+.promo-copy{position:absolute;z-index:2;right:5.5%;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-start;gap:5px;color:#fff;text-shadow:0 3px 14px #000b;max-width:56%;text-align:right}
+.promo-copy small{font-size:clamp(9px,1vw,12px);font-weight:800;color:#8bc9ff;letter-spacing:.2px}
+.promo-copy strong{font-size:clamp(20px,2.4vw,34px);line-height:1.35;font-weight:900}
+.promo-copy b{font-size:clamp(25px,3vw,42px);line-height:1.2;font-weight:900;color:#4da7ff;text-shadow:0 0 18px #1479ed88}
+.promo-copy em{font-size:clamp(8px,.95vw,12px);font-style:normal;font-weight:700;color:#e3efff;margin-top:8px;line-height:1.8}
+@media(max-width:600px){.promo-copy{right:4%;max-width:65%;gap:3px}.promo-copy em{font-size:8px;margin-top:3px}.promo-copy strong{font-size:19px}.promo-copy b{font-size:24px}}
