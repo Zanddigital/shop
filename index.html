@@ -16,7 +16,7 @@
   <header class="site-header">
     <div class="brand"><div class="brand-mark">ZD</div><div><div class="brand-fa">زند دیجیتال</div><div class="brand-en">ZANDDIGITAL</div></div></div>
     <form class="search" id="searchForm"><input id="searchInput" type="search" placeholder="جستجوی محصول، برند یا دسته‌بندی..." aria-label="جستجو"><button type="submit" aria-label="جستجو">⌕</button></form>
-    <div class="header-actions"><div class="member-header-wrap">
+    <div class="header-actions"><button type="button" class="cart-header-button" id="cartHeaderButton" aria-label="سبد خرید"><span class="cart-icon" aria-hidden="true">🛒</span><span>سبد خرید</span><b id="cartCount">۰</b></button><div class="member-header-wrap">
       <button type="button" class="member-link" id="headerMemberButton"><span class="member-header-icon" id="headerMemberIcon">♙</span><span id="headerMemberLabel">ورود / عضویت</span></button>
       <div class="member-menu" id="memberHeaderMenu" hidden><button type="button" id="headerEditProfile">تغییرات نمایه</button><button type="button" id="headerSignOut">خروج از حساب</button></div>
     </div><a href="#contact" class="contact-link">تماس با ما</a><a href="#categories" class="category-shortcut">دسته‌بندی‌ها</a></div>
@@ -125,6 +125,8 @@
       </div>
     </section>
   </main>
+
+    <section class="cart-modal" id="cartModal" hidden role="dialog" aria-modal="true" aria-labelledby="cartTitle"><div class="cart-panel"><div class="cart-panel-head"><div><span class="eyebrow">ZANDDIGITAL CART</span><h2 id="cartTitle">سبد خرید شما</h2></div><button type="button" class="cart-close" id="cartClose" aria-label="بستن">×</button></div><div id="cartItems" class="cart-items"><p class="cart-empty">سبد خرید شما خالی است.</p></div><div class="cart-panel-foot"><span>ثبت سفارش و پرداخت آنلاین در مرحله بعد فعال می‌شود.</span></div></div></section>
   <footer id="contact"><div class="footer-main">
     <div class="footer-brand"><div class="brand-mark">ZD</div><div><strong>زند دیجیتال</strong><small>ZANDDIGITAL</small></div></div>
     <div class="footer-about">از سال ۱۳۹۲ در مسیر دنیای دیجیتال؛ تأسیس فروشگاه زند دیجیتال در سال ۱۳۹۸.</div>
